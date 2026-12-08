@@ -518,7 +518,7 @@
   /* ---------- Curated Photo Gallery ---------- */
   const GALLERY_ITEMS = [
     {
-      file: "losan_pond.jpg",
+      file: "Losan_pond.jpg",
       cat: "luoshan",
       zhPlace: "富里 · 羅山有機村",
       enPlace: "Fuli · Luoshan",
