@@ -391,7 +391,9 @@
           enDesc: "Gather around the table at Laoshanhou Homestyle Cuisine for signature Rift Valley chicken dishes and comforting seasonal stir-fries.",
           tagsZh: ["老山後家菜", "在地特色雞料理"],
           tagsEn: ["Laoshanhou Cuisine", "Signature Chicken"],
-          photo: null,
+          photo: "OldMountainRestaurant.jpg",
+          photoCaptionZh: "在地農產 + 雞肉料理",
+          photoCaptionEn: "Local Vegetable + local checken Cruise",
         },
         {
           time: "19:30",
