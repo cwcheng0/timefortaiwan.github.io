@@ -344,9 +344,9 @@
           enDesc: "Named after the Taiwanese phrase 'gathering together,' Dozohuei crafts a flavorful rural bento spotlighting locally grown organic soybeans and Luoshan mud-volcano tofu.",
           tagsZh: ["豆奏會", "在地有機黃豆", "豆腐風味餐盒"],
           tagsEn: ["Dozohuei", "Organic Soybeans", "Tofu Bento"],
-          photo: "Bean_lunch.jpg",
-          photoCaptionZh: "豆奏會在地有機午餐",
-          photoCaptionEn: "Organic Bean Lunch in the Bean House(Dozohuei)",
+          photo: "Local_Old_House.jpg",
+          photoCaptionZh: "羅山農村社區小舖與傳統土埆牆風景",
+          photoCaptionEn: "Traditional mud-brick shopfront in Luoshan village",
         },
         {
           time: "13:10－15:00",
@@ -588,14 +588,14 @@
       enCaption: "Warm, dense handmade tofu blocks ready to taste with pure soy aroma.",
     },
     {
-      file: "Bean_lunch.jpg",
+      file: "Local_Old_House.jpg",
       cat: "luoshan",
-      zhPlace: "富里 · 豆奏會",
-      enPlace: "Luoshan · Dozohuei",
-      zhTitle: "有機午餐",
-      enTitle: "Organic bean lunch",
-      zhCaption: "在地農友種植的有機豆子製成的豆類午餐。",
-      enCaption: "Organic bean lunch, especially for this restaurant.",
+      zhPlace: "富里 · 羅山社區",
+      enPlace: "Fuli · Luoshan",
+      zhTitle: "羅山土埆牆與社區小舖",
+      enTitle: "Mud-Brick Community House",
+      zhCaption: "歲月感十足的土埆磚牆與手寫木牌「羅山社區發展協會・山區小舖」。",
+      enCaption: "Historic mud-brick walls housing the Luoshan Community Association.",
     },
     {
       file: "LocalGroceryStore.jpg",
@@ -998,4 +998,170 @@
     galleryGridEl.innerHTML = state.filteredGallery
       .map((item, idx) => {
         const title = isZh ? item.zhTitle : item.enTitle;
-View remainder of file in raw view
+        const caption = isZh ? item.zhCaption : item.enCaption;
+        const place = isZh ? item.zhPlace : item.enPlace;
+        return `
+          <figure class="gallery-card" data-gallery-idx="${idx}">
+            <div class="gallery-thumb">
+              <img src="${photoUrl(item.file)}" alt="${title}" loading="lazy" />
+            </div>
+            <figcaption class="gallery-meta">
+              <div class="gallery-place">${place}</div>
+              <h4 class="gallery-title">${title}</h4>
+              <p class="gallery-caption">${caption}</p>
+            </figcaption>
+          </figure>
+        `;
+      })
+      .join("");
+  }
+
+  function renderTips() {
+    const isZh = state.lang === "zh";
+    tipsGridEl.innerHTML = TIPS_DATA.map((tip) => {
+      return `
+        <article class="tip-card">
+          <div class="tip-icon" aria-hidden="true">${tip.icon}</div>
+          <h3 class="tip-title">${isZh ? tip.zhTitle : tip.enTitle}</h3>
+          <p class="tip-body">${isZh ? tip.zhBody : tip.enBody}</p>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function renderAll() {
+    applyStaticI18n();
+    renderAxes();
+    renderRouteStrip();
+    renderItinerary();
+    renderGallery();
+    renderTips();
+  }
+
+  /* ---------- Lightbox Controls ---------- */
+  function openLightboxByIndex(idx) {
+    if (!state.filteredGallery.length) return;
+    const isZh = state.lang === "zh";
+    state.lightboxIndex = (idx + state.filteredGallery.length) % state.filteredGallery.length;
+    const item = state.filteredGallery[state.lightboxIndex];
+    lightboxImg.src = photoUrl(item.file);
+    lightboxImg.alt = isZh ? item.zhTitle : item.enTitle;
+    lightboxTitle.textContent = isZh ? item.zhTitle : item.enTitle;
+    lightboxDesc.textContent = isZh ? item.zhCaption : item.enCaption;
+    lightboxEl.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openLightboxSingle(file, title, desc) {
+    const matchIdx = GALLERY_ITEMS.findIndex((g) => g.file === file);
+    if (matchIdx >= 0) {
+      state.activeGalleryCat = "all";
+      renderGallery();
+      openLightboxByIndex(matchIdx);
+      return;
+    }
+    state.lightboxIndex = -1;
+    lightboxImg.src = photoUrl(file);
+    lightboxImg.alt = title;
+    lightboxTitle.textContent = title;
+    lightboxDesc.textContent = desc;
+    lightboxEl.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightboxEl.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- Event Listeners ---------- */
+  window.addEventListener("scroll", () => {
+    headerEl.classList.toggle("scrolled", window.scrollY > 40);
+  });
+
+  mobileMenuBtn.addEventListener("click", () => {
+    navLinksEl.classList.toggle("open");
+  });
+
+  navLinksEl.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      navLinksEl.classList.remove("open");
+    }
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      renderAll();
+    });
+  });
+
+  axesTabsEl.addEventListener("click", (e) => {
+    const tab = e.target.closest(".axis-tab");
+    if (!tab) return;
+    state.activeAxis = tab.dataset.axis;
+    renderAxes();
+  });
+
+  document.querySelectorAll(".day-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeDay = btn.dataset.day;
+      document.querySelectorAll(".day-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.day === state.activeDay);
+      });
+      renderItinerary();
+    });
+  });
+
+  printBtn.addEventListener("click", () => {
+    window.print();
+  });
+
+  itineraryEl.addEventListener("click", (e) => {
+    const photoBox = e.target.closest(".stop-photo");
+    if (!photoBox) return;
+    openLightboxSingle(
+      photoBox.dataset.photoFile,
+      photoBox.dataset.photoTitle,
+      photoBox.dataset.photoDesc
+    );
+  });
+
+  galleryFiltersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    state.activeGalleryCat = btn.dataset.cat;
+    renderGallery();
+  });
+
+  galleryGridEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".gallery-card");
+    if (!card) return;
+    openLightboxByIndex(Number(card.dataset.galleryIdx));
+  });
+
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => {
+    if (state.lightboxIndex >= 0) openLightboxByIndex(state.lightboxIndex - 1);
+  });
+  document.getElementById("lightboxNext").addEventListener("click", () => {
+    if (state.lightboxIndex >= 0) openLightboxByIndex(state.lightboxIndex + 1);
+  });
+  lightboxEl.addEventListener("click", (e) => {
+    if (e.target === lightboxEl) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightboxEl.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft" && state.lightboxIndex >= 0) {
+      openLightboxByIndex(state.lightboxIndex - 1);
+    }
+    if (e.key === "ArrowRight" && state.lightboxIndex >= 0) {
+      openLightboxByIndex(state.lightboxIndex + 1);
+    }
+  });
+
+  /* ---------- Initialize ---------- */
+  renderAll();
+})();
