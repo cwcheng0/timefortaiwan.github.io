@@ -433,7 +433,7 @@ Blame
           tagsEn: ["Dozohuei", "Organic Soybeans", "Tofu Bento"],
           photo: "Bean_lunch.jpg",
           photoCaptionZh: "豆奏會在地有機午餐",
-          photoCaptionEn: "Organic Bean Lunch in the Bean House",
+          photoCaptionEn: "Organic Bean Lunch in the Bean House(Dozohuei)",
         },
         {
           time: "13:10－15:00",
