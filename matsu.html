@@ -1,81 +1,390 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="tkts.html" content="馬祖 Matsu"/>
-	<meta http-equiv="keyword" content="馬祖 Matsu"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="馬祖 Matsu"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="馬祖 Matsu"/>
-    <meta property="og:description" content="馬祖 Matsu"/>
-    <meta property="og:title" content="馬祖 Matsu" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw" />
-	<meta property="og:site_name" content="馬祖 Matsu"/>
-	<meta name="application-name" content="馬祖 Matsu"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>馬祖最佳戰地風情｜Matsu Battlefield Heritage Tour - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>馬祖 Matsu</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.photo-placeholder {
+width: 100%;
+height: 180px;
+background: #f0f4f2;
+border-bottom: 1px dashed #b8c7c0;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #6b7d75;
+font-size: 0.9rem;
+text-align: center;
+padding: 12px;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-馬祖 最佳戰地風情 Matsu Best battlefield atmosphere
-<br><br>
-主題:文化旅遊 Subject: Culture Tour
-<br><br>
-北海坑道、八八坑道、媽祖巨神像、北竿鄉的芹壁聚落、大坵島。東莒燈塔、福正聚落、東洋山步道、西莒方塊海、田澳傳統聚落及榕樹隧道。
- 
-Beihai Tunnel, 88 Tunnel, Mazu Giant Statue, Qinbi Settlement in Beigan Township, Daqiu Island. Dongju Lighthouse, Fuzheng Settlement, Dongyangshan Trail, Xiju Square Sea, Tian'ao Traditional Settlement and Banyan Tree Tunnel.
-<br><br>
-早上我們在台北松山機場搭飛機到馬祖機場, 展開客製化的2天或3天旅遊。
+<body class="mode-both">
 
+<header>
+<h1>
+<span class="zh">馬祖最佳戰地風情</span>
+<span class="en">Matsu: Best Battlefield Atmosphere</span>
+</h1>
+<p>
+<span class="zh">主題：文化旅遊</span>
+<span class="en">Subject: Culture Tour</span>
+</p>
+
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
+
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
+
+<div class="bilingual-row">
+<span class="zh">
+主要景點：北海坑道、八八坑道、媽祖巨神像、北竿鄉的芹壁聚落、大坵島、東莒燈塔、福正聚落、東洋山步道、西莒方塊海、田澳傳統聚落及榕樹隧道。
+</span>
+<span class="en">
+Highlights include Beihai Tunnel, Tunnel 88, Mazu Giant Statue, Qinbi Settlement (Beigan Township), Daqiu Island, Dongju Lighthouse, Fuzheng Settlement, Dongyangshan Trail, Xiju Square Sea, Tian'ao Traditional Settlement, and the Banyan Tree Tunnel.
+</span>
+</div>
+
+<div class="bilingual-row">
+<span class="zh">
+早上我們在台北松山機場搭飛機前往馬祖機場，展開客製化的 2 天或 3 天旅遊。
+</span>
+<span class="en">
 In the morning, we take a flight from Taipei Songshan Airport to Matsu Airport to begin our customized 2- or 3-day tour.
-<br><br>
-結束的地點是在台北松山機場。
+</span>
+</div>
 
-The event ended at Taipei Songshan Airport.
+<div class="bilingual-row">
+<span class="zh">
+行程結束地點為台北松山機場。
+</span>
+<span class="en">
+The tour concludes at Taipei Songshan Airport.
+</span>
+</div>
+</section>
 
-<br><br>
-遊程天數:最少2日
-Duration: 2 Day minimum
-<br><br>
-2026年7月1日開始販售
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價最少:$15,000/人 MIN Pirce: $15,000 NTD/person (台北松山機場出發;depart from Taipei Songshan Airport)
-<br><br>
-預計可出團日:客製化; Custom Tour
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">出發／結束地點</span>
+<span class="en">Departure / Return</span>
+</th>
+<td>
+<span class="zh">台北松山機場</span>
+<span class="en">Taipei Songshan Airport</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">最少 2 日</span>
+<span class="en">Minimum 2 days (customized 2- or 3-day tour)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2026年7月1日開始販售</span>
+<span class="en">July 1, 2026</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">最低 NT$15,000 / 人（台北松山機場出發）</span>
+<span class="en">Min. NT$15,000 per person (departing from Taipei Songshan Airport)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">客製化</span>
+<span class="en">Custom Tour</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">景點照片</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<!-- Photo 1: Original Photo Slot -->
+<figure>
+<img src="YOUR_ORIGINAL_PHOTO_URL" alt="馬祖 Matsu" />
+<figcaption>
+<span class="zh">馬祖戰地風情</span>
+<span class="en">Matsu Battlefield Heritage</span>
+</figcaption>
+</figure>
 
+<!-- Photo 2: Blank Space -->
+<figure>
+<div class="photo-placeholder">
+<!-- Replace this div with: <img src="YOUR_PHOTO_2_URL" alt="景點名稱" /> -->
+Photo 2 (Blank Space)
+</div>
+<figcaption>
+<span class="zh">照片 2 說明</span>
+<span class="en">Photo 2 Caption</span>
+</figcaption>
+</figure>
 
-</H3>
+<!-- Photo 3: Blank Space -->
+<figure>
+<div class="photo-placeholder">
+<!-- Replace this div with: <img src="YOUR_PHOTO_3_URL" alt="景點名稱" /> -->
+Photo 3 (Blank Space)
+</div>
+<figcaption>
+<span class="zh">照片 3 說明</span>
+<span class="en">Photo 3 Caption</span>
+</figcaption>
+</figure>
 
+<!-- Photo 4: Blank Space -->
+<figure>
+<div class="photo-placeholder">
+<!-- Replace this div with: <img src="YOUR_PHOTO_4_URL" alt="景點名稱" /> -->
+Photo 4 (Blank Space)
+</div>
+<figcaption>
+<span class="zh">照片 4 說明</span>
+<span class="en">Photo 4 Caption</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
+
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
