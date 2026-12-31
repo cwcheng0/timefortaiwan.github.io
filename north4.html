@@ -1,78 +1,307 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="north3.html" content="半島海悅渡假會館 Ocean House"/>
-	<meta http-equiv="keyword" content="半島海悅渡假會館 Ocean House"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="半島海悅渡假會館 Ocean House"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="半島海悅渡假會館 Ocean House"/>
-    <meta property="og:description" content="半島海悅渡假會館 Ocean House"/>
-    <meta property="og:title" content="半島海悅渡假會館 Ocean House" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw"" />
-	<meta property="og:site_name" content="半島海悅渡假會館 Ocean House"/>
-	<meta name="application-name" content="半島海悅渡假會館 Ocean House"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>半島海悅渡假會館｜Ocean House</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>半島海悅渡假會館 Ocean House</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+position: relative;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+a.ext-link {
+color: var(--primary);
+font-weight: 600;
+text-decoration: none;
+}
+
+a.ext-link:hover {
+text-decoration: underline;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-半島海悅渡假會館 Ocean House
-<br><br>
-主題:海洋文化 Subject: Ocean Tour
-<br><br>
-我們建議遊客們可以使用這家會館在北海岸過夜，這家會館提供個人或團體旅遊的住宿&用餐。天氣好的時候可以看到日出&夕陽。遊客們可以自行訂房。
-<br><br>
-We recommend tourists can book this hotel to enjoy the sun rise and sunset.
-<br><br>
-官網: <a href="https://www.oceanhouse.com.tw/">https://www.oceanhouse.com.tw/</a>
+<body class="mode-both">
 
+<header>
+<h1>
+<span class="zh">半島海悅渡假會館</span>
+<span class="en">Ocean House</span>
+</h1>
+<p>
+<span class="zh">主題：海洋文化</span>
+<span class="en">Subject: Ocean Tour</span>
+</p>
 
-
-
-<br><br>
-
-<div class="row">
-  <div class="column">
-    <img src="/img/north/OceanHouse-2.jpg" alt="Snow" style="width:100%">半島海悅渡假會館 Ocean House
-  </div>
-  <div class="column">
-    <img src="/img/north/OceanHouse-3.jpg" alt="Forest" style="width:100%">半島海悅渡假會館臥房 Ocean House Rooms
-  </div>
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
 </div>
+</header>
 
+<main>
+<section class="card">
+<h2>
+<span class="zh">住宿簡介</span>
+<span class="en">Accommodation Overview</span>
+</h2>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/north/OceanHouse-4.jpg" alt="Snow" style="width:100%">半島海悅渡假會館浴室含穆斯林設備 Ocean House bathroom with Muslim Equipments
-  </div>
-
+<div class="bilingual-row">
+<span class="zh">
+我們建議遊客們在北海岸過夜時可以選擇這家會館，會館提供個人或團體旅遊的住宿與用餐服務。天氣好的時候還可以看到日出與夕陽，歡迎遊客自行訂房。
+</span>
+<span class="en">
+We recommend Ocean House for an overnight stay on the North Coast. The resort offers accommodation and dining for both individual travelers and tour groups. On clear days, guests can enjoy views of both the sunrise and sunset. Reservations can be made directly.
+</span>
 </div>
+</section>
 
-</H3>
+<section class="card">
+<h2>
+<span class="zh">相關資訊</span>
+<span class="en">Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">主題</span>
+<span class="en">Subject</span>
+</th>
+<td>
+<span class="zh">海洋文化</span>
+<span class="en">Ocean Tour</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">服務項目</span>
+<span class="en">Services</span>
+</th>
+<td>
+<span class="zh">個人或團體旅遊住宿與用餐（自行訂房）</span>
+<span class="en">Accommodation &amp; dining for individuals and groups (direct booking)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">官網</span>
+<span class="en">Official Website</span>
+</th>
+<td>
+<a class="ext-link" href="https://www.oceanhouse.com.tw/" target="_blank" rel="noopener noreferrer">
+https://www.oceanhouse.com.tw/
+</a>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">會館照片</span>
+<span class="en">Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/north/OceanHouse-2.jpg" alt="半島海悅渡假會館 Ocean House" />
+<figcaption>
+<span class="zh">半島海悅渡假會館</span>
+<span class="en">Ocean House</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/north/OceanHouse-3.jpg" alt="半島海悅渡假會館臥房 Ocean House Rooms" />
+<figcaption>
+<span class="zh">半島海悅渡假會館臥房</span>
+<span class="en">Ocean House Rooms</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/north/OceanHouse-4.jpg" alt="半島海悅渡假會館浴室含穆斯林設備 Ocean House bathroom with Muslim-friendly amenities" />
+<figcaption>
+<span class="zh">半島海悅渡假會館浴室（含穆斯林友善設備）</span>
+<span class="en">Ocean House Bathroom (with Muslim-friendly amenities)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
+
+<footer>
+&copy; Time for Taiwan
+</footer>
+
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
