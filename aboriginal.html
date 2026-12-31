@@ -1,347 +1,481 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <title>Time for Taiwan - Aboriginal Trips</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Taiwan Aboriginal Trip" name="keywords">
-    <meta content="Taiwan Aboriginal Tour Trip" name="description">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>台灣原住民文化行程｜Taiwan Aboriginal Tours - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet"> 
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+.topbar {
+font-size: 0.85rem;
+opacity: 0.9;
+margin-bottom: 10px;
+}
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
 
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+nav {
+margin-top: 14px;
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 14px;
+font-size: 0.92rem;
+}
+
+nav a {
+color: #ffffff;
+text-decoration: none;
+opacity: 0.92;
+}
+
+nav a:hover {
+text-decoration: underline;
+opacity: 1;
+}
+
+.lang-switcher {
+margin-top: 16px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 1040px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.35rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.zh, .en {
+display: block;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+.tour-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+margin-top: 16px;
+}
+
+.tour-card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tour-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.tour-card img {
+width: 100%;
+height: 190px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.tour-card-body {
+padding: 16px;
+flex: 1;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+
+.tour-badge {
+display: inline-block;
+background: var(--primary-light);
+color: var(--primary);
+font-size: 0.8rem;
+font-weight: 700;
+padding: 2px 10px;
+border-radius: 999px;
+margin-bottom: 8px;
+width: fit-content;
+}
+
+.tour-card h3 {
+margin: 0 0 12px;
+font-size: 1.05rem;
+line-height: 1.5;
+}
+
+.tour-card a.btn-link {
+display: inline-block;
+text-align: center;
+padding: 8px 14px;
+background: var(--primary);
+color: #ffffff;
+text-decoration: none;
+border-radius: 6px;
+font-size: 0.9rem;
+font-weight: 600;
+}
+
+.tour-card a.btn-link:hover {
+opacity: 0.92;
+}
+
+.footer-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+text-align: left;
+}
+
+.footer-grid h3 {
+color: var(--primary);
+margin-top: 0;
+font-size: 1.05rem;
+}
+
+.footer-grid ul {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.footer-grid li {
+margin-bottom: 6px;
+}
+
+.footer-grid a {
+color: var(--text);
+text-decoration: none;
+}
+
+.footer-grid a:hover {
+color: var(--primary);
+text-decoration: underline;
+}
+
+.notice {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+border-radius: 6px;
+margin-top: 8px;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
+<body class="mode-both">
 
-<body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
+<header>
+<div class="topbar">
+<span class="zh">台北市和平東路217號2樓 ｜ 週一至週五 09:00–17:00 ｜ +886 926 466 715</span>
+<span class="en">2F, No. 217, Heping E. Rd., Taipei, Taiwan ｜ Mon - Fri: 9:00 AM - 5:00 PM ｜ +886 926 466 715</span>
+</div>
 
+<h1>
+<span class="zh">台灣原住民文化行程</span>
+<span class="en">Taiwan Aboriginal Tours</span>
+</h1>
+<p>
+<span class="zh">Time for Taiwan — 探索台灣原住民族文化與部落體驗</span>
+<span class="en">Time for Taiwan — Explore Indigenous Culture &amp; Heritage</span>
+</p>
 
-    <!-- Topbar Start -->
-    <div class="container-fluid bg-dark p-0">
-        <div class="row gx-0 d-none d-lg-flex">
-            <div class="col-lg-7 px-5 text-start">
-                <div class="h-100 d-inline-flex align-items-center me-4">
-                    <small class="fa fa-map-marker-alt text-primary me-2"></small>
-                    <small>2F No217 Hoping E Rd, Taipei, Taiwan</small>
-                </div>
-                <div class="h-100 d-inline-flex align-items-center">
-                    <small class="far fa-clock text-primary me-2"></small>
-                    <small>Mon - Fri : 9.00 AM - 5.00 PM</small>
-                </div>
-            </div>
-            <div class="col-lg-5 px-5 text-end">
-                <div class="h-100 d-inline-flex align-items-center me-4">
-                    <small class="fa fa-phone-alt text-primary me-2"></small>
-                    <small>+886 926 466 715</small>
-                </div>
-                <div class="h-100 d-inline-flex align-items-center mx-n2">
-                    <a class="btn btn-square btn-link rounded-0 border-0 border-end border-secondary" href=""><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn btn-square btn-link rounded-0 border-0 border-end border-secondary" href=""><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-square btn-link rounded-0 border-0 border-end border-secondary" href=""><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-square btn-link rounded-0" href=""><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Topbar End -->
+<nav aria-label="Main navigation">
+<a href="index.html">
+<span class="zh">首頁</span><span class="en">Home</span>
+</a>
+<a href="about.html">
+<span class="zh">關於我們</span><span class="en">About</span>
+</a>
+<a href="service.html">
+<span class="zh">服務項目</span><span class="en">Service</span>
+</a>
+<a href="aboriginal.html">
+<span class="zh">原住民文化</span><span class="en">Aboriginal</span>
+</a>
+<a href="culture.html">
+<span class="zh">文化旅遊</span><span class="en">Culture</span>
+</a>
+<a href="farm.html">
+<span class="zh">休閒農場</span><span class="en">Farm</span>
+</a>
+<a href="hakka.html">
+<span class="zh">客家文化</span><span class="en">Hakka</span>
+</a>
+<a href="north1.html">
+<span class="zh">北海岸</span><span class="en">North Coast</span>
+</a>
+<a href="taitung.html">
+<span class="zh">台東</span><span class="en">Taitung</span>
+</a>
+<a href="contact.html">
+<span class="zh">聯絡我們</span><span class="en">Contact</span>
+</a>
+</nav>
 
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
-        <a href="index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
-            <h2 class="m-0 text-primary">Time for Taiwan</h2>
-        </a>
-        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto p-4 p-lg-0">
-                <a href="index.html" class="nav-item nav-link active">Home</a>
-                <a href="about.html" class="nav-item nav-link">About</a>
-                <a href="service.html" class="nav-item nav-link">Service</a>
-				<a href="tour.html" class="nav-item nav-link">Tour</a>
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">TRAVEL</a>
-                    <div class="dropdown-menu bg-light m-0">
-                        <a href="aboriginal.html" class="dropdown-item">Aboriginal</a>
-                        <a href="culture.html" class="dropdown-item">Culture</a>
-                        <a href="farm.html" class="dropdown-item">Farm</a>
-                        <a href="hakka.html" class="dropdown-item">Hakka</a>
-                        <a href="north.html" class="dropdown-item">North Coast</a>
-                        <a href="taitung.html" class="dropdown-item">Taitung</a>
-                    </div>
-                </div>
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
-            </div>
-            <a href="" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Get A Quote<i class="fa fa-arrow-right ms-3"></i></a>
-        </div>
-    </nav>
-    <!-- Navbar End -->
+<main>
+<section class="card">
+<h2>
+<span class="zh">精選原住民文化行程</span>
+<span class="en">Our Tours — Taiwan Aboriginal Tours</span>
+</h2>
 
+<div class="tour-grid">
+<!-- Tour 1 -->
+<article class="tour-card">
+<img src="img/abori/shuucho.jpg" alt="烏來酋長文化村 Wulai Shuucho Village" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 1</span>
+<h3>
+<span class="zh">烏來酋長文化村</span>
+<span class="en">Wulai Shuucho Village</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/shuucho.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
 
+<!-- Tour 2 -->
+<article class="tour-card">
+<img src="img/abori/yuyupas_202208.jpg" alt="優遊吧斯阿里山鄒族文化部落 Yuyupas Village" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 2</span>
+<h3>
+<span class="zh">優遊吧斯阿里山鄒族文化部落</span>
+<span class="en">Yuyupas Tsou Cultural Tribe (Alishan)</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/yuyupas_202208.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
 
+<!-- Tour 3 -->
+<article class="tour-card">
+<img src="img/abori/Shuangyemuseum_20230614-1.jpg" alt="禮納里部落 Rinari Tribe (Saabow)" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 3</span>
+<h3>
+<span class="zh">禮納里部落</span>
+<span class="en">Rinari Tribe (Saabow)</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/Shuangyemuseum_20230614-1.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
 
+<!-- Tour 4 -->
+<article class="tour-card">
+<img src="img/abori/Shuangyemuseum_20230614-1.jpg" alt="順益台灣原住民博物館 Shung Ye Museum of Formosan Aborigines" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 4</span>
+<h3>
+<span class="zh">順益台灣原住民博物館</span>
+<span class="en">Shung Ye Museum of Formosan Aborigines</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/Shuangyemuseum_20230614-1.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
 
-    <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5 mb-5">
-        <div class="container py-5">
-            <h1 class="display-3 text-white mb-3 animated slideInDown">Tours</h1>
-            <nav aria-label="breadcrumb animated slideInDown">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
-                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-white active" aria-current="page">Tours</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
-    <!-- Page Header End -->
+<!-- Tour 5 -->
+<article class="tour-card">
+<img src="img/abori/taiwanindigenous.jpg" alt="台灣原住民族文化園區 Taiwan Indigenous Peoples Culture Park" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 5</span>
+<h3>
+<span class="zh">台灣原住民族文化園區</span>
+<span class="en">Taiwan Indigenous Peoples Culture Park</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/taiwanindigenous.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
 
+<!-- Tour 6 -->
+<article class="tour-card">
+<img src="img/abori/inlungun.jpg" alt="馬拉赫藝術團 Inlungun Indigenous Dance" />
+<div class="tour-card-body">
+<div>
+<span class="tour-badge">Tour 6</span>
+<h3>
+<span class="zh">馬拉赫藝術團</span>
+<span class="en">Inlungun Indigenous Dance</span>
+</h3>
+</div>
+<a class="btn-link" href="img/abori/inlungun.jpg">
+<span class="zh">查看詳情</span><span class="en">View Details</span>
+</a>
+</div>
+</article>
+</div>
+</section>
 
-    <!-- Projects Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
-                <h6 class="text-primary">Our Tours</h6>
-                <h1 class="mb-4">Taiwan Aboriginal Tours</h1>
-            </div>
-            <div class="row mt-n2 wow fadeInUp" data-wow-delay="0.3s">
-                <div class="col-12 text-center">
-                    <ul class="list-inline mb-5" id="portfolio-flters">
+<section class="card">
+<div class="footer-grid">
+<div>
+<h3>
+<span class="zh">聯絡資訊</span>
+<span class="en">Address &amp; Contact</span>
+</h3>
+<p>
+<span class="zh">台北市和平東路217號2樓</span>
+<span class="en">2F, No. 217, Heping E. Rd., Taipei, Taiwan</span>
+</p>
+<p>+886 926 466 715</p>
+<p><a href="mailto:mike@timefortaiwan.com.tw">mike@timefortaiwan.com.tw</a></p>
+</div>
 
+<div>
+<h3>
+<span class="zh">快速連結</span>
+<span class="en">Quick Links</span>
+</h3>
+<ul>
+<li><a href="about.html"><span class="zh">關於我們</span><span class="en">About Us</span></a></li>
+<li><a href="contact.html"><span class="zh">聯絡我們</span><span class="en">Contact Us</span></a></li>
+<li><a href="service.html"><span class="zh">服務項目</span><span class="en">Our Services</span></a></li>
+</ul>
+</div>
 
+<div>
+<h3>
+<span class="zh">預約須知</span>
+<span class="en">Booking Information</span>
+</h3>
+<div class="notice">
+<span class="zh">本網站不提供即時線上預訂，請提前與我們聯繫預約。</span>
+<span class="en">We don't provide instant booking. Please book in advance.</span>
+</div>
+</div>
+</div>
+</section>
+</main>
 
-                    </ul>
-                </div>
-            </div>
+<footer>
+&copy; Time for Taiwan
+</footer>
 
-
-            
-            <div class="row g-4 portfolio-container wow fadeInUp" data-wow-delay="0.5s">
-                <div class="col-lg-4 col-md-6 portfolio-item first">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/shuucho.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/shuucho.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="north1.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour1</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">烏來酋長文化村 Wulai Shuucho Village</h5>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 portfolio-item second">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/yuyupas_202208.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/yuyupas_202208.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="wulai.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour2</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">優遊吧斯阿里山鄒族文化部落 Yuyupas Village</h5>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 col-md-6 portfolio-item third">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/saabow.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/saabow.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="saabow.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour3</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">禮納里部落 Saabow</h5>
-                    </div>
-                </div>
-                
-                
-                <div class="col-lg-4 col-md-6 portfolio-item first">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/Shuangyemuseum_20230614-1.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/Shuangyemuseum_20230614-1.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="shuangyemuseum.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour4</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">順益台灣原住民博物館 Shuang Ye Museum of Forisan Aborigines</h5>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 portfolio-item second">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/taiwanindigenous.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/taiwanindigenous.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="taiwanindigenous.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour5</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">台灣原住民族文化園區 Taiwan Indigenous Peoples Culture Park</h5>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 col-md-6 portfolio-item third">
-                    <div class="portfolio-img rounded overflow-hidden">
-                        <img class="img-fluid" src="img/abori/inlungun.jpg" alt="">
-                        <div class="portfolio-btn">
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="img/abori/inlungun.jpg" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                            <a class="btn btn-lg-square btn-outline-light rounded-circle mx-1" href="inlungun.html"><i class="fa fa-link"></i></a>
-                        </div>
-                    </div>
-                    <div class="pt-3">
-                        <p class="text-primary mb-0">Tour6</p>
-                        <hr class="text-primary w-25 my-2">
-                        <h5 class="lh-base">馬拉赫藝術團 Inlungun Indigenous Dance</h5>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-
-    <!-- Projects End -->
-
-
-
-
-
-
-
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-body footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Address</h5>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>2F No217 Hoping E Rd, Taipei, Taiwan</p>
-                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+886 926 466 715</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>mike@timefortaiwan.com.tw</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-square btn-outline-light btn-social" href="https://fb.com/timefortaiwan101"><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-square btn-outline-light btn-social" href="https://www.youtube.com/channel/UCU_NEBbnwrmYcg49oO6qttQ"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Quick Links</h5>
-                    <a class="btn btn-link" href="about.html">About Us</a>
-                    <a class="btn btn-link" href="Contact.html">Contact Us</a>
-                    <a class="btn btn-link" href="service.html">Our Services</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Project Gallery</h5>
-                    <div class="row g-2">
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-1.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-2.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-3.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-4.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-5.jpg" alt="">
-                        </div>
-                        <div class="col-4">
-                            <img class="img-fluid rounded" src="img/gallery-6.jpg" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-white mb-4">Information?</h5>
-                    <p>We don't provide instant booking. Please book in advance.</p>
-
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Temporary remove
-	
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a href="#">Time for Taiwan</a>, All Right Reserved.
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        /*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/
-                        Designed By <a href="https://htmlcodex.com">HTML Codex</a>
-                        <br>Distributed By: <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-     end -->
-
-    </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="aboriginal.html" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/isotope/isotope.pkgd.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
+</script>
 </body>
-
 </html>
