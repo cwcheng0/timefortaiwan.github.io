@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>縱走臺灣 T-walk｜Taiwan Long-Distance Trails - Time for Taiwan</title>
+  <style>
+    :root {
+      --primary: #1b6b53;
+      --primary-light: #e8f3ef;
+      --text: #222222;
+      --muted: #555555;
+      --border: #dce4e0;
+      --bg: #f7faf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    .lang-switcher {
+      margin-top: 16px;
+      display: inline-flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .lang-switcher button {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-switcher button.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-top: 0;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    .bilingual-row {
+      margin-bottom: 12px;
+    }
+
+    .zh, .en {
+      display: block;
+      margin: 2px 0;
+    }
+
+    .en {
+      color: var(--muted);
+    }
+
+    /* Language display modes */
+    body.mode-zh .en { display: none; }
+    body.mode-en .zh { display: none; }
+    body.mode-en .en { color: var(--text); }
+
+    .trail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .tour-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tour-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(27, 107, 83, 0.12);
+    }
+
+    .tour-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #e9eeec;
+    }
+
+    .tour-card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-card-body h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .tour-card-body .desc {
+      flex: 1;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-link:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .notice {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body class="mode-both">
+
+  <header>
+    <h1>
+      <span class="zh">縱走臺灣 T-walk</span>
+      <span class="en">T-walk: Long-Distance Trails of Taiwan</span>
+    </h1>
+    <p>
+      <span class="zh">2028 年度重點推廣｜探索台灣六大歷史與自然長距離步道</span>
+      <span class="en">Featured 2028 Campaign｜Discover Six Iconic Historical &amp; Nature Trails</span>
+    </p>
+
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+      <button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+      <button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>
+        <span class="zh">關於縱走臺灣 T-walk</span>
+        <span class="en">About T-walk Taiwan</span>
+      </h2>
+      <div class="bilingual-row">
+        <span class="zh">
+          「縱走臺灣 T-walk」串聯台灣極具代表性的歷史古道、文化路徑與自然綠道。無論是半日輕健行、一日文化走讀，或是企業包團與低碳深度旅遊，我們都能為您規劃專屬的導覽行程。
+        </span>
+        <span class="en">
+          “T-walk” connects Taiwan’s most iconic historic trails, cultural corridors, and nature greenways. Whether you are looking for a half-day walk, a full-day cultural journey, or a customized corporate/low-carbon tour, we can tailor a guided experience for your group.
+        </span>
+      </div>
+      <div class="notice">
+        <span class="zh"><strong>圖片目錄提示：</strong>本頁圖片已預設指向 <code>cwcheng0/timefortaiwan.github.io/main/img/</code>，請將 <code>&lt;img src="..."&gt;</code> 中的檔名替換為您 GitHub 目錄下的實際圖片檔名。</span>
+        <span class="en"><strong>Image Path Note:</strong> Image tags point to <code>cwcheng0/timefortaiwan.github.io/main/img/</code>. Please replace the placeholder filenames with the exact filenames in your GitHub repository.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="zh">六大主題路線</span>
+        <span class="en">Six Featured T-walk Routes</span>
+      </h2>
+
+      <div class="trail-grid">
+        <!-- 1. 淡蘭古道 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/tktn.jpg"
+            alt="淡蘭古道 Tamsui-Kavalan Historical and Cultural Trails"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">淡蘭古道</span>
+              <span class="en">Tamsui-Kavalan Trails</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">清代連接淡水廳與噶瑪蘭廳的百年歷史山徑，分為北路（官道）、中路（民道）與南路（茶道），沿途富含人文碑碣與自然生態。</span>
+              <span class="en">Centuries-old Qing dynasty mountain routes linking Taipei and Yilan, divided into the North (Official), Center (Civilian), and South (Tea) trails.</span>
+            </div>
+            <div class="tag-row">
+              <a class="btn-link" href="tktn.html">
+                <span class="zh">北路</span><span class="en">North</span>
+              </a>
+              <a class="btn-link" href="tktc.html">
+                <span class="zh">中路</span><span class="en">Center</span>
+              </a>
+              <a class="btn-link" href="tkts.html">
+                <span class="zh">南路</span><span class="en">South</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 山海圳綠道 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/mountains-to-sea.jpg"
+            alt="山海圳綠道 Mountains to Sea National Greenway"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">山海圳綠道</span>
+              <span class="en">Mountains to Sea Greenway</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">從海拔 0 公尺的台南台江內海一路攀升至 3,952 公尺的玉山主峰，橫跨歷史、生態與原鄉文化，是台灣最具代表性的長距離綠道。</span>
+              <span class="en">Stretching from sea level at Taijiang National Park in Tainan all the way to Yushan (3,952 m), blending coastal heritage, rivers, and alpine forests.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 樟之細路 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/raknus-selu.jpg"
+            alt="樟之細路 Raknus Selu Trail"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">樟之細路</span>
+              <span class="en">Raknus Selu Trail</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">沿著台灣西北部山麓延伸的客庄古道，見證百年樟腦產業與茶業發展史，串聯桃園、新竹、苗栗至台中的客家人文風景。</span>
+              <span class="en">A historic Hakka heritage trail running through Taiwan’s northwestern foothills, connecting camphor and tea towns across Taoyuan, Hsinchu, Miaoli, and Taichung.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 百年大圳 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/canal-trail.jpg"
+            alt="百年大圳 Centennial Irrigation Canal Trail"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">百年大圳</span>
+              <span class="en">Centennial Irrigation Canal</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">循著嘉南大圳等百年水利工程遺跡前行，欣賞平坦開闊的農田風光與水圳文化，非常適合親子與樂齡族群進行低碳慢旅。</span>
+              <span class="en">Walk or cycle along Taiwan’s century-old irrigation canals and open farmlands—an accessible, low-carbon route ideal for all ages.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 糖業鐵道 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/sugar-railway.jpg"
+            alt="糖業鐵道 Sugar Industry Railway Trail"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">糖業鐵道</span>
+              <span class="en">Sugar Industry Railway</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">結合台灣百年糖廠與五分車鐵道遺跡，走訪中南部特色糖鐵綠廊，體驗濃厚的產業歷史與地方農村魅力。</span>
+              <span class="en">Trace Taiwan’s historic sugar mill networks and narrow-gauge railway corridors across central and southern Taiwan’s rural landscapes.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 原民古道 -->
+        <article class="tour-card">
+          <img
+            src="https://raw.githubusercontent.com/cwcheng0/timefortaiwan.github.io/main/img/indigenous-trail.jpg"
+            alt="原民古道 Indigenous Historic Trails"
+          />
+          <div class="tour-card-body">
+            <h3>
+              <span class="zh">原民古道</span>
+              <span class="en">Indigenous Historic Trails</span>
+            </h3>
+            <div class="desc">
+              <span class="zh">深入台灣山林與部落，由在地族人帶領認識傳統獵徑、遷移歷史與山林智慧，感受最真實的原住民族文化體驗。</span>
+              <span class="en">Explore Taiwan’s mountain forests with local indigenous guides, discovering ancestral trails, migration history, and traditional ecological knowledge.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    縱走臺灣 T-walk 2027 By PoPo Travel Service
+  </footer>
+
+  <script>
+    function setLang(mode, btn) {
+      document.body.className = 'mode-' + mode;
+      document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
