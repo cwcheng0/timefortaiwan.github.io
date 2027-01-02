@@ -1,137 +1,412 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="tktc.html" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
-	<meta http-equiv="keyword" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail, low carbon tour"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
-    <meta property="og:description" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
-    <meta property="og:title" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw" />
-	<meta property="og:site_name" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
-	<meta name="application-name" content="淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails, center trail"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>淡蘭古道中路（草嶺古道）｜Tamsui-Kavalan Historical and Cultural Trails (Center Trail) - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails (center trail)</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.7rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.notice {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+border-radius: 6px;
+margin-top: 12px;
+}
+
+.transit-list {
+margin: 8px 0 0;
+padding-left: 20px;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-淡蘭古道中路 Tamsui Kavalan Historical and Cultural Trails (中路,草嶺古道,3~4小時路程,最多6小時; center trail, 3~4 hour walk; max 6 hours)
-<br><br>
-主題:文化旅遊 Subject: Culture Tour
-<br><br>
-淡蘭古道中路最有名的是草嶺古道，我們的步行起點，從貢寮的遠望坑出發，結束在宜蘭縣大里。對於企業包團，出發地如果距離市區遠，可能結束時會在下午，並影響午餐時間。
- 
-Culture Tour: Tamsui Kavalan Historical and Cultural Trails (center trail) is very famous. The most famous one is Caoling Historic Trail. We start our trail from Yuan Want Ken, New Taipei. We finish our tour at Dali, Yi-lan. If you book our tour and start from your hotel, it may take 1 day for this trip and lunch is not so easy to arrange.
-<br><br>
-早上我們集合後，就到遠望坑口，開始草嶺古道步行，沿途有一些有名的景點，例如跌死馬橋、雄鎮蠻煙摩碣、虎字碑、埡口...
-<br>
-We get together in the morning. Then we take a bus to the Yuan-Want Valley. The starting place is this valley. There are some famous place during this trip, such as Horse-Falling-to-Death Bridge, Xiongzhen Manyan Monument, Tiger Inscription, mountain pass... etc.
-<br><br>
+<body class="mode-both">
 
-請注意腳步,特別是拍照時;可以的話可以帶登山杖.
-<br>
-Please watch your step when taking a picture. You may carry a stick.
+<header>
+<h1>
+<span class="zh">淡蘭古道中路（草嶺古道）</span>
+<span class="en">Tamsui-Kavalan Historical and Cultural Trails — Center Trail</span>
+</h1>
+<p>
+<span class="zh">主題：文化旅遊（3～4 小時路程，最多 6 小時）</span>
+<span class="en">Subject: Culture Tour (3–4 hour walk; max 6 hours)</span>
+</p>
 
-<br><br>
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-結束的地點在宜蘭縣大里,。如果您參加的是低碳行程,我們會帶旅客去搭乘火車回台北
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
 
-Our trip ends at Dali, Yi-lan County. Then we take a bus back to the starting place or continue to the next trip. If you take a low carbon trip, we will go to the nearby train station to go back.
-
-<br><br>
-廁所使用：入口處有廁所，途中也有一處，結束的地方遊客中心也有一處,需步行上下樓梯。 
-<br>
-WC: Toilets are available only in the entrance, middle place and at the end.
-<br><br><br>
-集合地: 台北市、新北市、基隆市或包團約定地點 Place to meet: appointed by tourists in Taipei/New Taipei/Keelung.
-<br><br>
-遊程天數: 半日到一日 
-Duration:  half day to 1 Day
-<br><br>
-2023年7月1日開始販售
-<br><br>
-午餐:沒有 (有的話需另外安排)
-<br>
-lunch: NA
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價:$2,500/人 Pirce: $2,500 NTD/person (台北出發;depart from Taipei)
-<br><br>
-預計可出團日:周五及周六 Sunday and Saturday
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
-低碳淡蘭古道行
-If you want to have a low carbon tour, we will use bus and train instead.
-<br><br>
-福隆站—轉搭基隆客運<a href="https://ebus.gov.taipei/EBus/VsSimpleMap?routeid=0400079170&gb=1">791（繞駛貢寮）</a>至遠望坑口站下—步行約30分鐘<br>
-福隆站—轉搭大臺北公車<a href="https://pda.5284.gov.taipei/MQS/route.jsp?rid=16966">F831（平日行駛）</a>至遠望坑親水公園站<br>
-福隆站—轉搭大臺北公車<a href="https://ebus.gov.taipei/EBus/VsSimpleMap?routeid=0454082300&gb=1">F823</a>至遠望坑口站下—步行約30分鐘至草嶺古道<br>
-<br>
-Bus: Fulong train station, take #791, F831 or F823 to Yuan-wuant-keng and start our trip.
-
-<br><br>
-PS:中路的古道還有 
-暖東峽谷步道、暖東舊道、五分山步道、運煤道、番子坑步道、
-平湖西步道、平湖東步道、大坑山稜線步道、
-上內平林步道、中坑古道、枋山坑古道
-闊瀨古道、灣潭古道、烏山越嶺古道
-坪溪古道、石空古道、崩山坑古道、北勢溪古道
-<br><br>
-
-
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/yuanwant_202307.jpg" alt="Snow" style="width:100%">遠望坑口起點 Yuan Want Valley, the starting point
-  </div>
-  <div class="column">
-    <img src="/img/culture/xiong_202308.jpg" alt="Forest" style="width:100%">雄鎮蠻煙摩碣  Xiongzhen Manyan Monument
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+淡蘭古道中路最有名的是草嶺古道。我們的步行起點從新北市貢寮的遠望坑出發，結束在宜蘭縣大里。對於企業包團，若出發地距離市區較遠，結束時間可能落於下午，並影響午餐安排。
+</span>
+<span class="en">
+The most famous section of the Tamsui-Kavalan Center Trail is the Caoling Historic Trail. We begin at Yuanwangkeng in Gongliao, New Taipei City, and finish at Dali in Yilan County. For corporate group tours departing from outside the city center, the hike may take a full day and lunch may be harder to arrange along the way.
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/tiger_202308.jpg" alt="Snow" style="width:100%">虎字碑 Tiger Inscription
-  </div>
-  <div class="column">
-    <img src="/img/culture/dali_202308.jpg" alt="Forest" style="width:100%">宜蘭縣大里,結束點 Dali, Yi-lan County, the ending point
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+早上我們集合後，前往遠望坑口開始草嶺古道步行。沿途會經過許多知名景點，例如跌死馬橋、雄鎮蠻煙摩碣、虎字碑、埡口等。請注意腳步，特別是拍照時；如有需要建議攜帶登山杖。
+</span>
+<span class="en">
+After meeting in the morning, we take a bus to Yuanwangkeng Valley to start our hike. Along the trail, we pass famous historical landmarks including the Horse-Falling-to-Death Bridge, Xiongzhen Manyan Monument, Tiger Inscription, and the mountain pass. Please watch your step—especially when taking photos—and consider bringing trekking poles.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+結束地點位於宜蘭縣大里。若您參加的是低碳行程，我們將帶旅客前往鄰近火車站搭乘火車返回台北。
+</span>
+<span class="en">
+Our tour ends at Dali, Yilan County, where we take a bus back to the starting point or continue to the next stop. For low-carbon tours, we will guide guests to the nearby train station to return to Taipei by rail.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>入口處、途中及終點遊客中心皆設有廁所，部分需步行上下樓梯。</span>
+<span class="en"><strong>Restrooms:</strong> Toilets are available at the entrance, midway along the trail, and at the visitor center at the end (some require stairs).</span>
+</div>
 
+<div class="notice">
+<span class="zh"><strong>低碳淡蘭古道行（大眾運輸參考）：</strong></span>
+<span class="en"><strong>Low-Carbon Public Transit Options (from Fulong Station):</strong></span>
+<ul class="transit-list">
+<li>
+<span class="zh">福隆站 → 轉搭基隆客運 791（繞駛貢寮）至遠望坑口站下車，步行約 30 分鐘。</span>
+<span class="en">Fulong Station → Keelung Bus #791 (via Gongliao) to Yuanwangkeng Entrance, then walk approx. 30 minutes.</span>
+</li>
+<li>
+<span class="zh">福隆站 → 轉搭大臺北公車 F831（平日行駛）至遠望坑親水公園站。</span>
+<span class="en">Fulong Station → Bus F831 (weekdays only) to Yuanwangkeng Waterfront Park.</span>
+</li>
+<li>
+<span class="zh">福隆站 → 轉搭大臺北公車 F823 至遠望坑口站下車，步行約 30 分鐘至草嶺古道。</span>
+<span class="en">Fulong Station → Bus F823 to Yuanwangkeng Entrance, then walk approx. 30 minutes to Caoling Historic Trail.</span>
+</li>
+</ul>
+</div>
 
+<div class="notice">
+<span class="zh"><strong>備註（中路其他古道包含）：</strong>暖東峽谷步道、暖東舊道、五分山步道、運煤道、番子坑步道、平湖西步道、平湖東步道、大坑山稜線步道、上內平林步道、中坑古道、枋山坑古道、闊瀨古道、灣潭古道、烏山越嶺古道、坪溪古道、石空古道、崩山坑古道、北勢溪古道。</span>
+<span class="en"><strong>Note — Other trails in the Center Route include:</strong> Nuandong Valley Trail, Nuandong Old Trail, Wufenshan Trail, Coal Transport Trail, Fanzikeng Trail, Pinghu West &amp; East Trails, Dakengshan Ridge Trail, Shangneipinglin Trail, Zhongkeng Historic Trail, Fangshankeng Historic Trail, Kuolai Historic Trail, Wantan Historic Trail, Wushan Mountain-Crossing Trail, Pingxi Historic Trail, Shikong Historic Trail, Bengshankeng Historic Trail, and Beishixi Historic Trail.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
-</H3>
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市、新北市、基隆市或包團約定地點</span>
+<span class="en">Taipei, New Taipei, Keelung, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">半日到一日</span>
+<span class="en">Half Day to 1 Day</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2023年7月1日開始販售</span>
+<span class="en">July 1, 2023</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">不含（如有需要需另外安排）</span>
+<span class="en">Not included (can be arranged upon request)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$2,500 / 人（台北出發）</span>
+<span class="en">NT$2,500 per person (departing from Taipei)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">沿途景點</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/culture/yuanwant_202307.jpg" alt="遠望坑口起點 Yuanwangkeng Valley Starting Point" />
+<figcaption>
+<span class="zh">遠望坑口起點</span>
+<span class="en">Yuanwangkeng Valley (Start)</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/xiong_202308.jpg" alt="雄鎮蠻煙摩碣 Xiongzhen Manyan Monument" />
+<figcaption>
+<span class="zh">雄鎮蠻煙摩碣</span>
+<span class="en">Xiongzhen Manyan Monument</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/tiger_202308.jpg" alt="虎字碑 Tiger Inscription" />
+<figcaption>
+<span class="zh">虎字碑</span>
+<span class="en">Tiger Inscription</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/dali_202308.jpg" alt="宜蘭縣大里結束點 Dali, Yilan County" />
+<figcaption>
+<span class="zh">宜蘭縣大里（結束點）</span>
+<span class="en">Dali, Yilan County (End)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
+
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
