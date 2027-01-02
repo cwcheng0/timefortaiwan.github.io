@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title
+    data-title-both="Restaurant A | 冬季主廚饗宴食記 · Winter Tasting Menu"
+    data-title-zh="Restaurant A | 冬季主廚饗宴食記"
+    data-title-en="Restaurant A | Winter Tasting Menu Journal"
+  >Restaurant A | 冬季主廚饗宴食記 · Winter Tasting Menu</title>
+  <meta name="description" content="Restaurant A 冬季主廚品味套餐食記。以冬令根莖、黑松露、炭烤冬筍、黑麻油薑香與焙茶栗子等冬季風味，呈現溫暖細緻的當代饗宴。">
+  <meta name="keywords" content="Restaurant A, 冬季菜單, Winter Tasting Menu, 米其林美食, 台北餐廳, 冬季料理">
+
+  <!-- CSS Stylesheet (matches tairroir2.html format) -->
+  <link rel="stylesheet" href="../css/tairroir_styles2.css">
+  <style>
+    .timeline-course-desc-en {
+      font-size: 0.9em;
+      color: #6c757d;
+      margin-top: 6px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .duck-subcard-desc-en {
+      font-size: 0.85em;
+      color: #6c757d;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Empty Photo Placeholder Styling (for photos to be added later) */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      background: rgba(28, 25, 21, 0.78);
+      border: 1.5px dashed rgba(197, 160, 89, 0.45);
+      border-radius: 12px;
+      color: var(--text-muted, #a39e93);
+      cursor: default;
+    }
+    .photo-placeholder-icon {
+      font-size: 2rem;
+      color: var(--accent-gold, #c5a059);
+      opacity: 0.85;
+    }
+    .photo-placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-gold-bright, #e9d5a1);
+      letter-spacing: 0.06em;
+    }
+    .photo-placeholder-hint {
+      font-size: 0.82rem;
+      opacity: 0.8;
+      max-width: 260px;
+      line-height: 1.45;
+    }
+    .gallery-item .photo-placeholder {
+      min-height: 320px;
+      border-radius: 0;
+    }
+    .chef-photo .photo-placeholder {
+      min-height: 380px;
+    }
+    .drink-photo-side .photo-placeholder {
+      min-height: 360px;
+    }
+  </style>
+</head>
+<body class="view-bilingual">
+
+  <!-- Floating Navigation Bar -->
+  <header id="header">
+    <div class="logo-container">
+      <a href="#" class="logo-text" id="logo-link">Restaurant A<span class="lang-zh">冬季饗宴</span></a>
+    </div>
+    <div class="header-right">
+      <ul class="nav-links">
+        <li><a href="#about" id="nav-about"><span class="lang-zh">餐廳氛圍</span><span class="lang-en">Ambiance</span></a></li>
+        <li><a href="#menu" id="nav-menu"><span class="lang-zh">冬季菜單</span><span class="lang-en">Winter Menu</span></a></li>
+        <li><a href="#drinks" id="nav-drinks"><span class="lang-zh">微醺探索</span><span class="lang-en">Drinks</span></a></li>
+        <li><a href="#chef" id="nav-chef"><span class="lang-zh">主廚風采</span><span class="lang-en">Chef</span></a></li>
+      </ul>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="both" aria-pressed="true">雙語</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">繁中</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg">
+      <!-- Public photo: Evening restaurant dining room (Wikimedia Commons) -->
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Evening_interior_dining_room_of_Cholada_Thai_Restaurant_in_Malibu%2C_California.jpg/1280px-Evening_interior_dining_room_of_Cholada_Thai_Restaurant_in_Malibu%2C_California.jpg" alt="Restaurant A Winter Evening Dining Room" loading="eager">
+    </div>
+    <div class="hero-content">
+      <span class="hero-subtitle"><span class="lang-zh">冬日限定品味之夜</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Tasting Menu Experience</span></span>
+      <h1 class="hero-title">
+        <span class="lang-zh">冬韻暖席<br>當代冬季美學饗宴</span>
+        <span class="lang-en">Winter Solstice<br>A Seasonal Culinary Journey</span>
+      </h1>
+      <p class="hero-desc lang-zh">在微寒的冬夜裡，Restaurant A 以當季豐腴的食材與溫潤辛香為筆，勾勒出一場專屬於冬日的味覺詩篇。從焦糖洋蔥黑松露濃湯的深邃暖意、炭烤冬筍與北海道干貝的清甜，到黑麻油老薑慢燉牛小排與焙茶栗子蒙布朗，每一道料理都蘊含著冬日土地的靜謐與力量。（此頁為冬季套餐預覽範本，部分照片空間預留待補。）</p>
+      <p class="timeline-course-desc-en lang-en" style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 20px;">On a crisp winter evening, Restaurant A crafts a seasonal tasting menu celebrating winter's richness and comforting warmth—from caramelized onion &amp; black truffle velouté and charred winter bamboo shoots to braised short rib with black sesame-ginger glaze and hojicha chestnut Mont Blanc.</p>
+      <a href="#menu" class="hero-btn" id="explore-btn"><span class="lang-zh">探索冬季菜單</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Explore Winter Menu</span></a>
+    </div>
+  </section>
+
+  <!-- Section 1: About & Atmosphere -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-tag">About Restaurant A</span>
+      <h2 class="section-title"><span class="lang-zh">冬夜氛圍與空間</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Ambiance &amp; Space</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <!-- Item 1: Public photo -->
+      <div class="gallery-item" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/My_Dining_Room%2C_Fulham%2C_SW6_%285306882158%29.jpg/1280px-My_Dining_Room%2C_Fulham%2C_SW6_%285306882158%29.jpg" data-title="冬夜暖光餐區" data-title-en="Warm Winter Dining Room" data-desc="柔和的琥珀色燈光與深色木質調性，營造出冬夜裡沉靜而溫暖的用餐氛圍。" data-desc-en="Soft amber lighting and warm wood tones create an intimate, comforting sanctuary for a winter dinner.">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/My_Dining_Room%2C_Fulham%2C_SW6_%285306882158%29.jpg/1280px-My_Dining_Room%2C_Fulham%2C_SW6_%285306882158%29.jpg" alt="Warm evening dining room interior" loading="lazy">
+        <div class="gallery-overlay">
+          <span class="gallery-time">18:30 AMBIANCE</span>
+          <h3 class="gallery-title"><span class="lang-zh">冬夜暖光餐區</span><span class="lang-en">Warm Dining Room</span></h3>
+          <p class="gallery-desc"><span class="lang-zh">深邃而溫暖的夜色空間，靜候冬季饗宴開場。</span><span class="lang-en">An intimate evening space welcoming the winter feast.</span></p>
+        </div>
+      </div>
+
+      <!-- Item 2: Empty Photo Space (Update later) -->
+      <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on .gallery-item -->
+      <div class="gallery-item">
+        <div class="photo-placeholder">
+          <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+          <span class="photo-placeholder-title"><span class="lang-zh">入口迎賓空間（待補照片）</span><span class="lang-en">Entrance &amp; Winter Decor (Photo Pending)</span></span>
+          <span class="photo-placeholder-hint"><span class="lang-zh">預留位置：可放置餐廳大門、冬季花藝或接待區實景照片。</span><span class="lang-en">Reserved space for restaurant entrance or winter floral installation photo.</span></span>
+        </div>
+        <div class="gallery-overlay">
+          <span class="gallery-time">18:25 ARRIVAL</span>
+          <h3 class="gallery-title"><span class="lang-zh">冬日迎賓序曲</span><span class="lang-en">Winter Arrival</span></h3>
+          <p class="gallery-desc"><span class="lang-zh">踏入溫暖室內，以一盞熱茶洗去冬夜寒意。</span><span class="lang-en">Stepping indoors from the winter chill with a warm welcome tea.</span></p>
+        </div>
+      </div>
+
+      <!-- Item 3: Empty Photo Space (Update later) -->
+      <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on .gallery-item -->
+      <div class="gallery-item">
+        <div class="photo-placeholder">
+          <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+          <span class="photo-placeholder-title"><span class="lang-zh">桌邊擺設與冬季菜單（待補照片）</span><span class="lang-en">Table Setting &amp; Menu (Photo Pending)</span></span>
+          <span class="photo-placeholder-hint"><span class="lang-zh">預留位置：可放置餐桌擺盤、餐具或紙本菜單照片。</span><span class="lang-en">Reserved space for table setting, glassware, or printed menu photo.</span></span>
+        </div>
+        <div class="gallery-overlay">
+          <span class="gallery-time">18:35 TABLE SETTING</span>
+          <h3 class="gallery-title"><span class="lang-zh">席間器皿美學</span><span class="lang-en">Tableware Aesthetics</span></h3>
+          <p class="gallery-desc"><span class="lang-zh">溫潤陶器與水晶酒杯，呼應冬季料理的厚實質感。</span><span class="lang-en">Warm ceramics and crystal stemware echoing the season's depth.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Winter Tasting Menu Timeline -->
+  <section id="menu">
+    <div class="section-header">
+      <span class="section-tag">Winter Tasting Menu</span>
+      <h2 class="section-title"><span class="lang-zh">冬季經典饗宴時光軸</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Tasting Menu Timeline</span></h2>
+    </div>
+    
+    <div class="timeline-container">
+      
+      <!-- Course 1 (Public Photo) -->
+      <div class="timeline-card revealed" id="course-1">
+        <div class="timeline-node">01</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">冬日暖意開胃小點</h3>
+          <span class="timeline-course-eng lang-en">Winter Amuse-Bouche Trio</span>
+          <p class="timeline-course-desc lang-zh">以三款溫熱與酥脆交織的一口小點喚醒冬日味蕾：糖漬栗子泥塔佐帕瑪森起司、煙燻鴨胸脆片點綴冬季黑松露，以及一杯溫潤清香的老薑澄清雞湯。</p>
+          <p class="timeline-course-desc-en lang-en">A trio of warm and crisp bites to awaken the winter palate: roasted chestnut &amp; aged Parmesan tartlet, smoked duck crisp with shaved black truffle, and a small cup of warm aged-ginger chicken consommé.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">烤栗子塔</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Chestnut Tartlet</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">煙燻鴨胸松露脆片</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Smoked Duck &amp; Truffle</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">老薑澄清雞湯</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Ginger Consommé</span></span>
+          </div>
+        </div>
+        <div class="timeline-photo-wrapper" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Michelin_star_us_dish_01.jpg/1280px-Michelin_star_us_dish_01.jpg" data-title="冬日暖意開胃小點" data-title-en="Winter Amuse-Bouche Trio" data-desc="以三款溫熱與酥脆交織的一口小點喚醒冬日味蕾：糖漬栗子泥塔、煙燻鴨胸脆片與老薑澄清雞湯。" data-desc-en="A trio of warm and crisp bites: roasted chestnut tartlet, smoked duck crisp with black truffle, and warm ginger consommé.">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Michelin_star_us_dish_01.jpg/1280px-Michelin_star_us_dish_01.jpg" alt="Winter Amuse-Bouche" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Course 2 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-2">
+        <div class="timeline-node">02</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">冬菇焦糖洋蔥黑松露濃湯</h3>
+          <span class="timeline-course-eng lang-en">Caramelized Onion &amp; Winter Black Truffle Velouté</span>
+          <p class="timeline-course-desc lang-zh">將甜度飽滿的冬季洋蔥以小火慢炒至深琥珀色，融入乾香菇高湯熬煮成絲絨般的濃湯，上方覆以熟成康堤起司奶泡，並於桌邊現刨冬季黑松露增添馥郁森林香氣。</p>
+          <p class="timeline-course-desc-en lang-en">Sweet winter onions slowly caramelized to deep amber and simmered with dried shiitake stock into a velvety soup, crowned with aged Comté foam and freshly shaved winter black truffle.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">焦糖洋蔥</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Caramelized Onion</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">熟成康堤起司泡</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Aged Comté Foam</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">冬季黑松露</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Black Truffle</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：湯品</span><span class="lang-en">Photo Space: Soup Course</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「焦糖洋蔥黑松露濃湯」實拍照片。</span><span class="lang-en">Upload your winter soup photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 3 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-3">
+        <div class="timeline-node">03</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">冬季手作酸種麵包與煙燻骨髓奶油</h3>
+          <span class="timeline-course-eng lang-en">Warm Artisanal Sourdough &amp; Smoked Bone Marrow Butter</span>
+          <p class="timeline-course-desc lang-zh">剛出爐的溫熱歐式酸種麵包，外皮酥脆帶著麥香；搭配以煙燻牛骨髓與烤蒜泥打發的特製奶油，入口即化，為冬日餐桌帶來濃郁豐潤的滿足感。</p>
+          <p class="timeline-course-desc-en lang-en">Freshly baked warm sourdough with a crackling crust, served alongside whipped butter infused with smoked beef bone marrow and roasted garlic for rich winter comfort.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">溫熱酸種麵包</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Warm Sourdough</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">煙燻骨髓奶油</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Smoked Marrow Butter</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">烤蒜片海鹽</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Roasted Garlic &amp; Sea Salt</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：麵包與奶油</span><span class="lang-en">Photo Space: Bread &amp; Butter</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「手作麵包與奶油」實拍照片。</span><span class="lang-en">Upload your sourdough &amp; butter photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 4 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-4">
+        <div class="timeline-node">04</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">炭烤冬筍與北海道干貝佐柚子白味噌</h3>
+          <span class="timeline-course-eng lang-en">Charred Winter Bamboo Shoot &amp; Hokkaido Scallop</span>
+          <p class="timeline-course-desc lang-zh">嚴選冬季鮮甜的炭烤孟宗冬筍，搭配表面微煎焦香的北海道生食級干貝，佐以溫潤的柚子白味噌乳化醬汁與酥炸蔥絲，展現冬日海陸交織的清雅層次。</p>
+          <p class="timeline-course-desc-en lang-en">Sweet winter bamboo shoot kissed by binchotan charcoal, paired with seared Hokkaido scallop, warm yuzu white miso emulsion, and crispy leek threads.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">炭烤冬筍</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Bamboo Shoot</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">北海道干貝</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Hokkaido Scallop</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">柚子白味噌醬</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Yuzu White Miso</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：炭烤冬筍干貝</span><span class="lang-en">Photo Space: Scallop &amp; Bamboo</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「冬筍干貝」實拍照片。</span><span class="lang-en">Upload your winter scallop course photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 5 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-5">
+        <div class="timeline-node">05</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">冬令香料烤鴨胸佐根莖泥與洛神紅酒醬</h3>
+          <span class="timeline-course-eng lang-en">Winter-Spiced Duck Breast, Celeriac Purée &amp; Hibiscus Jus</span>
+          <p class="timeline-course-desc lang-zh">熟成鴨胸以肉桂、丁香與八角等冬日暖香輕燻後低溫香煎，外皮金黃酥脆、肉質粉嫩多汁；搭配滑順的冬季塊根芹泥、蜜漬無花果與酸甜濃郁的洛神紅酒醬汁。</p>
+          <p class="timeline-course-desc-en lang-en">Dry-aged duck breast gently smoked with winter spices, pan-seared to a crisp golden skin, and served with silky celeriac purée, roasted figs, and spiced hibiscus-red wine jus.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">熟成香料鴨胸</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Spiced Duck Breast</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">塊根芹泥</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Celeriac Purée</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">洛神紅酒醬</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Hibiscus Red Wine Jus</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：冬季主菜（鴨胸）</span><span class="lang-en">Photo Space: Duck Main Course</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「冬季烤鴨胸」實拍照片。</span><span class="lang-en">Upload your duck breast course photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 6 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-6">
+        <div class="timeline-node">06</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">黑麻油老薑慢燉牛小排佐白蘿蔔千層</h3>
+          <span class="timeline-course-eng lang-en">48-Hour Braised Short Rib with Black Sesame &amp; Winter Daikon</span>
+          <p class="timeline-course-desc lang-zh">向台灣冬季進補文化致敬的主菜。牛小排經 48 小時低溫慢燉至入口即化，裹上北港黑麻油與老薑濃縮的法式醬汁，搭配吸收牛肉精華的冬令白蘿蔔千層，暖胃又暖心。</p>
+          <p class="timeline-course-desc-en lang-en">An homage to Taiwanese winter comfort food: 48-hour braised beef short rib glazed in a black sesame and aged ginger reduction, paired with a winter daikon mille-feuille infused with rich beef jus.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">慢燉牛小排</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Braised Short Rib</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">黑麻油老薑醬</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Black Sesame &amp; Ginger Glaze</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">冬令白蘿蔔千層</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Daikon Mille-Feuille</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：主菜（牛小排）</span><span class="lang-en">Photo Space: Short Rib Course</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「黑麻油燉牛小排」實拍照片。</span><span class="lang-en">Upload your braised short rib photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 7 (Empty Photo Space) -->
+      <div class="timeline-card revealed" id="course-7">
+        <div class="timeline-node">07</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">前甜點：糖漬金棗雪酪與溫熱薑汁奶酪</h3>
+          <span class="timeline-course-eng lang-en">Pre-Dessert: Candied Kumquat Sorbet &amp; Warm Ginger Milk Curd</span>
+          <p class="timeline-course-desc lang-zh">冷熱交織的冬日清口甜點。底層是溫熱滑嫩、帶著微辛暖意的廣式薑汁撞奶，上方鋪上宜蘭冬季盛產的金棗製成的酸甜雪酪，清爽解膩同時保有冬日溫度。</p>
+          <p class="timeline-course-desc-en lang-en">A contrast of warm and cool winter flavors: velvety warm ginger milk curd at the base, topped with bright, tart-sweet sorbet crafted from Yilan winter kumquats.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">宜蘭金棗雪酪</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Kumquat Sorbet</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">溫熱薑汁奶酪</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Warm Ginger Milk Curd</span></span>
+          </div>
+        </div>
+        <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on this wrapper -->
+        <div class="timeline-photo-wrapper">
+          <div class="photo-placeholder">
+            <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+            <span class="photo-placeholder-title"><span class="lang-zh">待補照片：前甜點</span><span class="lang-en">Photo Space: Pre-Dessert</span></span>
+            <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的「金棗雪酪與薑汁奶酪」實拍照片。</span><span class="lang-en">Upload your pre-dessert photo here later.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 8 (Public Photo) -->
+      <div class="timeline-card revealed" id="course-8">
+        <div class="timeline-node">08</div>
+        <div class="timeline-content">
+          <h3 class="timeline-course-title lang-zh">主甜點與冬季茶點：焙茶栗子蒙布朗與精緻小點</h3>
+          <span class="timeline-course-eng lang-en">Main Dessert &amp; Mignardises: Hojicha Chestnut Mont Blanc</span>
+          <p class="timeline-course-desc lang-zh">以炭焙烏龍與日本焙茶為基底，包裹香甜綿密的冬季糖漬栗子泥與黑巧克力甘納許，並搭配手工冬季茶點與熱茶，為這場冬夜饗宴畫下溫柔而難忘的句點。</p>
+          <p class="timeline-course-desc-en lang-en">Roasted hojicha cream layered with velvety winter chestnut purée and dark chocolate ganache, accompanied by handcrafted petit fours and hot tea for a memorable winter finale.</p>
+          <div class="timeline-course-ingredients">
+            <span class="ingredient-badge"><span class="lang-zh">焙茶栗子蒙布朗</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Hojicha Chestnut Mont Blanc</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">黑巧克力甘納許</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Dark Chocolate Ganache</span></span>
+            <span class="ingredient-badge"><span class="lang-zh">冬季手工茶點</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Petit Fours</span></span>
+          </div>
+        </div>
+        <div class="timeline-photo-wrapper" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/DFC_4093_Assorted_mini_cream-topped_pastries_drizzled_with_fruit_sauce_and_chocolate_ready_to_tempt_at_the_bakery_counter.jpg/1280px-DFC_4093_Assorted_mini_cream-topped_pastries_drizzled_with_fruit_sauce_and_chocolate_ready_to_tempt_at_the_bakery_counter.jpg" data-title="主甜點與冬季茶點" data-title-en="Main Dessert &amp; Winter Petit Fours" data-desc="以焙茶與冬季栗子為主角的主甜點與手工茶點，搭配溫熱茗茶，為冬夜饗宴畫下溫柔句點。" data-desc-en="Roasted hojicha and winter chestnut dessert accompanied by handcrafted petit fours and hot tea.">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/DFC_4093_Assorted_mini_cream-topped_pastries_drizzled_with_fruit_sauce_and_chocolate_ready_to_tempt_at_the_bakery_counter.jpg/1280px-DFC_4093_Assorted_mini_cream-topped_pastries_drizzled_with_fruit_sauce_and_chocolate_ready_to_tempt_at_the_bakery_counter.jpg" alt="Winter Dessert and Petit Fours" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Beverage Explorer -->
+  <section id="drinks" class="drink-section">
+    <div class="section-header">
+      <span class="section-tag">Beverage Menu Explorer</span>
+      <h2 class="section-title"><span class="lang-zh">佐餐酒水與飲品探索</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Drinks &amp; Sparkling Tea</span></h2>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="drink-filter-container">
+      <button class="drink-filter-btn active" data-category="tea" id="btn-filter-tea"><span class="lang-zh">Saicho 氣泡茶系列</span><span class="lang-en">Saicho Sparkling Tea</span></button>
+      <button class="drink-filter-btn" data-category="gin" id="btn-filter-gin"><span class="lang-zh">釀蒸餾所精選琴酒</span><span class="lang-en">Taiwan Nong Distillery Gin</span></button>
+      <button class="drink-filter-btn" data-category="beer" id="btn-filter-beer"><span class="lang-zh">台灣在地精釀啤酒</span><span class="lang-en">Taiwan Craft Beer</span></button>
+    </div>
+
+    <!-- Interactive Card Grid -->
+    <div class="drink-display-wrapper">
+      <div class="drink-menu-list" id="drink-items-container">
+        <!-- JS will populate items dynamically based on selection. Default: Tea -->
+        <div class="drink-item" style="animation-delay: 0.1s;">
+          <div class="drink-info">
+            <span class="drink-name-zh lang-zh">最澄茶香檳三重奏 (Saicho Sparkling Tea)</span>
+            <span class="drink-name-en lang-en">Trio Saicho Sparkling Tea (200ml each)</span>
+          </div>
+          <span class="drink-price">NT$ 1800</span>
+        </div>
+        <div class="drink-item" style="animation-delay: 0.2s;">
+          <div class="drink-info">
+            <span class="drink-name-zh lang-zh">焙茶之韻</span>
+            <span class="drink-name-en lang-en">Saicho Hojicha (200ml)</span>
+          </div>
+          <span class="drink-price">NT$ 680</span>
+        </div>
+        <div class="drink-item" style="animation-delay: 0.3s;">
+          <div class="drink-info">
+            <span class="drink-name-zh lang-zh">大吉嶺之華</span>
+            <span class="drink-name-en lang-en">Saicho Darjeeling (200ml)</span>
+          </div>
+          <span class="drink-price">NT$ 680</span>
+        </div>
+        <div class="drink-item" style="animation-delay: 0.4s;">
+          <div class="drink-info">
+            <span class="drink-name-zh lang-zh">茉莉花之舞</span>
+            <span class="drink-name-en lang-en">Saicho Jasmine (200ml)</span>
+          </div>
+          <span class="drink-price">NT$ 680</span>
+        </div>
+      </div>
+      
+      <!-- Side Image of the Drink Menu (Empty Photo Space) -->
+      <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on #drink-menu-photo -->
+      <div class="drink-photo-side" id="drink-menu-photo">
+        <div class="photo-placeholder">
+          <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+          <span class="photo-placeholder-title"><span class="lang-zh">待補照片：冬季酒水單</span><span class="lang-en">Photo Space: Beverage Menu</span></span>
+          <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新您的酒單或餐酒搭配實拍照片。</span><span class="lang-en">Upload your beverage list or pairing photo here later.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Chef Section -->
+  <section id="chef" class="chef-section">
+    <div class="chef-card">
+      <!-- Chef Photo (Empty Photo Space) -->
+      <!-- TODO: Replace .photo-placeholder with your <img> and add data-full, data-title, data-desc on .chef-photo -->
+      <div class="chef-photo">
+        <div class="photo-placeholder">
+          <span class="photo-placeholder-icon" aria-hidden="true">&#128247;</span>
+          <span class="photo-placeholder-title"><span class="lang-zh">待補照片：主廚合影</span><span class="lang-en">Photo Space: Chef Portrait</span></span>
+          <span class="photo-placeholder-hint"><span class="lang-zh">請於此處更新與主廚的合影或廚房工作照。</span><span class="lang-en">Upload your photo with the chef here later.</span></span>
+        </div>
+      </div>
+      <div class="chef-info">
+        <span class="section-tag" style="text-align: left; margin-bottom: 5px;">The Soul of Restaurant A</span>
+        <h2 class="chef-title"><span class="lang-zh">與主廚相遇</span><span class="lang-en">Meet the Chef</span><span>Restaurant A Culinary Team</span></h2>
+        <p class="chef-quote lang-zh">「順應四季更迭，將冬日風土的深邃與溫度凝縮於盤中。」</p>
+        <p class="duck-subcard-desc-en lang-en" style="margin-bottom: 12px;">"Following the rhythm of the seasons, distilling winter's depth and warmth onto every plate."</p>
+        <p class="chef-bio lang-zh">主廚團隊擅長以細膩的當代烹飪技法結合台灣冬季豐饒物產，從山林野味、冬筍根莖到溫補辛香，重新詮釋屬於冬夜的優雅節奏與層次記憶。（此區可依實際造訪餐廳更新主廚介紹與心得。）</p>
+        <p class="timeline-course-desc-en lang-en" style="color: #4a5568; margin-bottom: 15px;">The culinary team pairs refined contemporary techniques with Taiwan's bountiful winter ingredients—from winter bamboo shoots and root vegetables to warming spices—creating a memorable seasonal dining experience.</p>
+        <div class="chef-details">
+          <div class="detail-item">
+            <span class="detail-label"><span class="lang-zh">餐廳名稱</span><span class="bi-sep" aria-hidden="true"> / </span><span class="lang-en">Restaurant</span></span>
+            <span class="detail-val"><span class="lang-zh">Restaurant A (台北)</span><span class="lang-en">Restaurant A (Taipei)</span></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><span class="lang-zh">季節菜單</span><span class="bi-sep" aria-hidden="true"> / </span><span class="lang-en">Seasonal Menu</span></span>
+            <span class="detail-val"><span class="lang-zh">冬季主廚品味套餐</span><span class="lang-en">Winter Tasting Menu</span></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><span class="lang-zh">料理風格</span><span class="bi-sep" aria-hidden="true"> / </span><span class="lang-en">Cuisine Style</span></span>
+            <span class="detail-val"><span class="lang-zh">當代法式台灣味 (Contemporary)</span><span class="lang-en">Contemporary French-Taiwanese</span></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label"><span class="lang-zh">體驗季節</span><span class="bi-sep" aria-hidden="true"> / </span><span class="lang-en">Season of Visit</span></span>
+            <span class="detail-val"><span class="lang-zh">2027 年冬季</span><span class="lang-en">Winter 2027</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">Restaurant A</div>
+    <p class="footer-quote lang-zh">在冬夜的餐桌旁，細細品味屬於季節的溫度與風土故事。</p>
+    <p class="timeline-course-desc-en lang-en" style="color: #a0aec0; margin-bottom: 15px;">Savoring the warmth and terroir of winter around the dining table.</p>
+    <ul class="footer-links">
+      <li><a href="#about"><span class="lang-zh">餐廳氛圍</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Ambiance</span></a></li>
+      <li><a href="#menu"><span class="lang-zh">冬季菜單</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Winter Menu</span></a></li>
+      <li><a href="#drinks"><span class="lang-zh">微醺探索</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Drinks</span></a></li>
+      <li><a href="#chef"><span class="lang-zh">主廚風采</span><span class="bi-sep" aria-hidden="true"> | </span><span class="lang-en">Chef</span></a></li>
+    </ul>
+    <p class="copyright">&copy; 2027 <span class="lang-zh">Restaurant A 冬季食記分享.</span><span class="lang-en">Restaurant A Winter Dining Journal.</span></p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="關閉放大圖">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一張">&#10094;</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一張">&#10095;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged food photo" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-info">
+        <h3 class="lightbox-title" id="lightbox-title">菜餚名稱</h3>
+        <p class="lightbox-desc" id="lightbox-desc">菜餚的詳細美味介紹...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Behavior (matches tairroir2.html format) -->
+  <script src="../js/tairroir_script2.js"></script>
+</body>
+</html>
