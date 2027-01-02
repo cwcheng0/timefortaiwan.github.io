@@ -1,115 +1,388 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="tktn.html" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-	<meta http-equiv="keyword" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-    <meta property="og:description" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-    <meta property="og:title" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw" />
-	<meta property="og:site_name" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
-	<meta name="application-name" content="淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>淡蘭古道北路｜Tamsui-Kavalan Historical and Cultural Trails (North Trail) - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.7rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.notice {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+border-radius: 6px;
+margin-top: 12px;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-淡蘭古道北路 Tamsui Kavalan Historical and Cultural Trails, north trail (北路,小路行程; north trail, only a few hour walk)
-<br><br>
-主題:文化旅遊 Subject: Culture Tour
-<br><br>
-淡蘭古道北路跟中路的起點位於基隆暖暖，我們的步行起點，從暖暖的暖東峽谷出發，結束時也在暖東峽谷。對於企業包團，行程可結合附近地方共2個景點。
- 
-Culture Tours: Tamsui Kavalan Historical and Cultural Trails(North and Middle) starts from Nuannuan, Keelung. We start our trail from Nuandong Valley. If you book our tour, we can arrange another place to have a one day tour.
-<br><br>
-早上我們集合後，就搭乘旅遊巴士到暖東峽谷。在這裡開始我們的步行，加上沿途拍照預計總時間約2~3小時，午餐時間約1.5小時。 中午在大菁休閒農場用餐。 
+<body class="mode-both">
 
-We get together in the morning. Then we take a bus to the Nuandong Valley. Including the light meal, the total trip is about 3 ~ 4.5 hours. We have a lunch in the Strobilanthes Cusia Farm.
-<br><br>
-結束的地點也在暖東峽谷。之後搭巴士回到出發點或到第2地點繼續遊程。
+<header>
+<h1>
+<span class="zh">淡蘭古道北路（小路行程）</span>
+<span class="en">Tamsui-Kavalan Historical and Cultural Trails — North Trail</span>
+</h1>
+<p>
+<span class="zh">主題：文化旅遊</span>
+<span class="en">Subject: Culture Tour</span>
+</p>
 
-Our trip ends at the Nuandong Valley. Then we take a bus back to the starting place or continue to the next trip.
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-<br><br>
-廁所使用：只有入口處無障礙廁所，全程有些地方有廁所，需步行上下樓梯。 WC: accessible toilets are available only in the entrance.
-<br><br><br>
-集合地: 台北市、新北市、基隆市或包團約定地點 Place to meet: appointed by tourists in Taipei/New Taipei/Keelung.
-<br><br>
-遊程天數:一日 
-Duration:  1 Day
-<br><br>
-2023年7月1日開始販售
-<br><br>
-午餐:大菁休閒農場餐廳 Lunch: Strobilanthes Cusia farm restaurant(簡單餐飲 Simple meal)
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
 
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價:$1,700/人 Pirce: $1,700 NTD/person (台北出發;depart from Taipei)
-<br><br>
-預計可出團日:周五及周六 Sunday and Saturday
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
-PS:北路的古道有 
-苧仔潭古道、琉榔路步道、樹梅坪古道、
-燦光寮古道、楊廷理古道、
-嶐嶺古道、金字碑古道、
-草嶺古道、暖東峽谷步道
-<br><br>
-
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/nuannuanschool_202307.jpg" alt="Snow" style="width:100%">暖暖國小 Nuannuan Elementary School
-  </div>
-  <div class="column">
-    <img src="/img/culture/coupleddipteris_202307.jpg" alt="Forest" style="width:100%">雙扇蕨 Coupled Dipteris, logo of this trail
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+淡蘭古道北路與中路的起點位於基隆暖暖，我們的步行起點從暖暖的暖東峽谷出發，結束時也在暖東峽谷。對於企業包團，行程可結合附近地方共 2 個景點安排一日遊。
+</span>
+<span class="en">
+The Tamsui-Kavalan Historical and Cultural Trails (North and Middle routes) start from Nuannuan, Keelung. Our guided walk starts and finishes at Nuandong Valley. For corporate group tours, we can combine a second nearby attraction to create a full-day tour.
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/valleytrail_202307.jpg" alt="Snow" style="width:100%">暖東峽谷步道 Valley Trail
-  </div>
-  <div class="column">
-    <img src="/img/culture/trailview_202307.jpg" alt="Forest" style="width:100%">步道狀況 Trail View
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+早上集合後，我們搭乘旅遊巴士前往暖東峽谷開始步行。加上沿途拍照，步行時間預計約 2～3 小時，午餐時間約 1.5 小時，中午於大菁休閒農場用餐。
+</span>
+<span class="en">
+We get together in the morning and take a tour bus to Nuandong Valley to begin our hike. Including photo stops, the walk takes about 2–3 hours, followed by lunch (approx. 1.5 hours) at Strobilanthes Cusia Farm—totaling around 3.5–4.5 hours.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+結束地點為暖東峽谷，之後搭乘巴士返回原出發地，或前往第二個景點繼續遊程。
+</span>
+<span class="en">
+Our walk concludes at Nuandong Valley, after which we take the bus back to the starting point or continue to the next scheduled stop.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>僅入口處有無障礙廁所；全程部分地點設有廁所，需步行上下樓梯。</span>
+<span class="en"><strong>Restrooms:</strong> Accessible toilets are available only at the entrance. Other restrooms along the route require walking up and down stairs.</span>
+</div>
 
+<div class="notice">
+<span class="zh"><strong>備註（北路古道包含）：</strong>苧仔潭古道、琉榔路步道、樹梅坪古道、燦光寮古道、楊廷理古道、嶐嶺古道、金字碑古道、草嶺古道、暖東峽谷步道。</span>
+<span class="en"><strong>Note — Trails in the North Route include:</strong> Zhuzitan Trail, Liulang Rd. Trail, Shumeiping Trail, Canguangliao Trail, Yang Tingli Trail, Longling Trail, Jinzibei Trail, Caoling Historic Trail, and Nuandong Valley Trail.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市、新北市、基隆市或包團約定地點</span>
+<span class="en">Taipei, New Taipei, Keelung, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">一日</span>
+<span class="en">1 Day</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2023年7月1日開始販售</span>
+<span class="en">July 1, 2023</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">大菁休閒農場餐廳（簡單餐飲）</span>
+<span class="en">Strobilanthes Cusia Farm Restaurant (simple set meal)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$1,700 / 人（台北出發）</span>
+<span class="en">NT$1,700 per person (departing from Taipei)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
-</H3>
+<section class="card">
+<h2>
+<span class="zh">沿途景點</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/culture/nuannuanschool_202307.jpg" alt="暖暖國小 Nuannuan Elementary School" />
+<figcaption>
+<span class="zh">暖暖國小</span>
+<span class="en">Nuannuan Elementary School</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/coupleddipteris_202307.jpg" alt="雙扇蕨 Coupled Dipteris" />
+<figcaption>
+<span class="zh">雙扇蕨（淡蘭古道標誌）</span>
+<span class="en">Coupled Dipteris (Trail Logo)</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/valleytrail_202307.jpg" alt="暖東峽谷步道 Nuandong Valley Trail" />
+<figcaption>
+<span class="zh">暖東峽谷步道</span>
+<span class="en">Nuandong Valley Trail</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/trailview_202307.jpg" alt="步道狀況 Trail View" />
+<figcaption>
+<span class="zh">步道狀況</span>
+<span class="en">Trail View</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
 
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
