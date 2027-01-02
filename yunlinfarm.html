@@ -1,110 +1,375 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="yunlinfarm.html" content="Happy Farm Yunlin 雲林農場快樂遊"/>
-	<meta http-equiv="keyword" content="Happy Farm Yunlin 雲林農場快樂遊 ESG 2 Towers a Day"/>
-    <meta name="author" content="Taipei Solarisphere Travel"/>
-    <meta name="title" content="Happy Farm Yunlin 雲林農場快樂遊"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="Happy Farm Yunlin 雲林農場快樂遊"/>
-    <meta property="og:description" content="Happy Farm Yunlin 雲林農場快樂遊"/>
-    <meta property="og:title" content="Happy Farm Yunlin 雲林農場快樂遊" />
-	<meta property="og:url" content="https://solarisphere.com" />
-	<meta property="og:site_name" content="Happy Farm Yunlin 雲林農場快樂遊"/>
-	<meta name="application-name" content="Happy Farm Yunlin 雲林農場快樂遊"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>雲林農場快樂遊｜Happy Farm Yunlin - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>Happy Farm Yunlin 雲林農場快樂遊</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-Happy Farm Yunlin 雲林農場快樂遊
-<br><br>
-主題:農場旅遊 Subject: Farm Tours
-<br><br>
-雲林有許多農場，我們根據當地休閒農業協會的建議，規劃了幾種在地農場旅遊，當地的交通不方便，許多地方的交通需要由旅行社包遊覽車。對於企業包團，我們提供合約的遊覽車供遊客們使用。
- 
-Farm Tours: There are many farms in  Yuanlin county. According to local farm unions, we provide some tours. It is not convenient to use the mass communications. We suggest tour bus for the tours. We also welcome enterprise tours.
-<br><br>
-通常早上我們在台北或台中的飯店集合，搭乘遊覽車到雲林縣。沿途我們視情況休息，從台中出發至少需時1小時，從台北出發至少需時4小時。
+<body class="mode-both">
 
-Usually we meet tourists in the morning; then we take a tour bus to Yunlin county. We will stop by the rest areas to use the toilts. From Taichung, the trip will take at least 1 hour; it will take at least 3 hours if we leave from Taipei.
-<br><br>
-農場提供幾種旅遊方式:DIY/參訪/植物介紹等 
+<header>
+<h1>
+<span class="zh">雲林農場快樂遊</span>
+<span class="en">Happy Farm Yunlin</span>
+</h1>
+<p>
+<span class="zh">主題：農場旅遊</span>
+<span class="en">Subject: Farm Tour</span>
+</p>
 
-Some activities are provided by the farm tour, such as DIY, environment introduction and guide.
-<br><br>
-廁所使用：有廁所提供,但是有些農場可能沒有無障礙廁所
-accessible toilets are not provided in all farms.
-<br><br><br>
-集合地: 台北市或包團約定適合地點 Place to meet: appointed by tourists in Taipei.
-<br><br>
-遊程天數:一日或數日
-Duration: 1 Day or several days
-<br><br>
-2023年7月1日開始販售
-<br><br>
-午餐:農場午餐(維野納/林內驛站/林內教芋部/田園秘境果園/林北卡好生活館/達莉農莊) Lunch is in the farm.
-<br>
-行程拜訪2處 Our our visits 2 farms.
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價:$3,000/人 Pirce: $3,000 NTD/person (一日遊價錢;one day tour price)
-<br><br>
-預計可出團日:周五及周六 Sunday and Saturday
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/farm/mochi_202203.jpg" alt="Snow" style="width:100%">麻糬 Mochi
-  </div>
-  <div class="column">
-    <img src="/img/farm/secret_202203.jpg.jpg" alt="Forest" style="width:100%">田園秘境 Secret Farm
-  </div>
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
+
+<div class="bilingual-row">
+<span class="zh">
+雲林有許多特色農場，我們根據當地休閒農業協會的建議，規劃了幾種在地農場旅遊行程。由於當地大眾運輸較不便，多數行程需由旅行社安排遊覽車接送；對於企業包團，我們也提供合約遊覽車供遊客使用。
+</span>
+<span class="en">
+Yunlin County is home to many wonderful farms. Based on recommendations from local agricultural associations, we offer several curated farm tour options. Because public transportation is limited in the area, a tour bus is strongly recommended. We also welcome corporate group tours with contracted tour bus service.
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/farm/goodcomm_202203.jpg" alt="Snow" style="width:100%">林北卡好生活館 Good Community
-  </div>
-  <div class="column">
-    <img src="/img/farm/lotus_202203.jpg" alt="Forest" style="width:100%">荷花 Lotus
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+通常早上我們在台北或台中的飯店集合，搭乘遊覽車前往雲林縣，沿途視情況停靠休息站。從台中出發至少需時 1 小時，從台北出發至少需時 4 小時。
+</span>
+<span class="en">
+We usually meet guests at their hotel in Taipei or Taichung in the morning and travel to Yunlin County by tour bus, stopping at rest areas along the way as needed. The drive takes at least 1 hour from Taichung, or at least 4 hours from Taipei.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+行程拜訪 2 處農場，並提供多種體驗活動，包括 DIY 手作、園區參訪與植物生態導覽等。
+</span>
+<span class="en">
+Our tour visits 2 farms and includes hands-on activities such as DIY workshops, farm visits, and guided introductions to local plants and ecology.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>皆有提供廁所，但部分農場可能沒有無障礙廁所。</span>
+<span class="en"><strong>Restrooms:</strong> Toilets are available, though accessible toilets are not provided at all farms.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市或包團約定適合地點</span>
+<span class="en">Taipei City, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">一日或數日</span>
+<span class="en">1 Day or Several Days</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2023年7月1日開始販售</span>
+<span class="en">July 1, 2023</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">農場午餐（維野納／林內驛站／林內教芋部／田園秘境果園／林北卡好生活館／達莉農莊）</span>
+<span class="en">Farm lunch (at one of our partner farms: Vienna, Linnei Station, Linnei Taro Education Center, Secret Garden Orchard, Linbei Good Community, or Dali Farm)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$3,000 / 人（一日遊價錢）</span>
+<span class="en">NT$3,000 per person (1-day tour price)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">沿途景點</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/farm/mochi_202203.jpg" alt="麻糬 Mochi" />
+<figcaption>
+<span class="zh">麻糬</span>
+<span class="en">Mochi</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/farm/secret_202203.jpg" alt="田園秘境 Secret Farm" />
+<figcaption>
+<span class="zh">田園秘境</span>
+<span class="en">Secret Farm</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/farm/goodcomm_202203.jpg" alt="林北卡好生活館 Good Community" />
+<figcaption>
+<span class="zh">林北卡好生活館</span>
+<span class="en">Good Community</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/farm/lotus_202203.jpg" alt="荷花 Lotus" />
+<figcaption>
+<span class="zh">荷花</span>
+<span class="en">Lotus</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
-</H3>
+<footer>
+&copy; Time for Taiwan
+</footer>
 
-
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
