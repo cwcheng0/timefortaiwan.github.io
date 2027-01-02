@@ -1,87 +1,339 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="shuangyemuseum.html" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-	<meta http-equiv="keyword" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-    <meta property="og:description" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-    <meta property="og:title" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines" />
-	<meta property="og:url" content="https://timefortaiwan.coom.tw" />
-	<meta property="og:site_name" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
-	<meta name="application-name" content="順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuang Ye Museum of Formosan Aborigines — Time for Taiwan</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1f1f1f;
+      --muted: #5f5f5f;
+      --accent: #a6192e;
+      --border: #e5e2dc;
+      --slot-bg: #f1efe9;
+    }
 
-    <title>順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle button.active,
+    .lang-toggle button:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+      color: #333;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: var(--slot-bg);
+    }
+
+    .photo-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-<H3>
-順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines
-<br><br>
-主題:原住民 Subject: Aborigines
-<br><br>
-這個景點是團體旅遊中的一個景點. This place is one of our group tours.
-<br><br>
-廁所使用：本棟有無障礙廁所。 WC: accessible toilets are in this building.
-<br><br>
-遊程天數:1~2小時 Duration: 1~2 hours
-<br><br>
-2023年7月1日開始販售
-<br><br>
-無餐 Meal is not included in this tour.
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-門票:$150 Pirce: $150 NTD/person
-<br><br>
-預計出團日: 客製化行程 This tour is custom made.
-<br><br>
-退費規定依旅行業規定 Refund is by the local tourism law.
-<br><br>
+  <header>
+    <a href="#" class="brand" data-i18n="brand">TIME FOR TAIWAN</a>
+    <div class="lang-toggle" role="group" aria-label="Language switcher">
+      <button id="btn-en" class="active" onclick="setLanguage('en')">English</button>
+      <button id="btn-zh" onclick="setLanguage('zh-Hant')">繁體中文</button>
+    </div>
+  </header>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/abori/Shuangyemuseum_20230614-1.jpg" alt="Snow" style="width:100%">順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines
-  </div>
-  <div class="column">
-    <img src="/img/abori/Shuangyemuseum_20230614-2.jpg" alt="Forest" style="width:100%">順益台灣原住民博物館 Shuang Ye Museum of Formosan Aborigines
-  </div>
-</div>
+  <main>
+    <!-- Overview & Tour Details -->
+    <article class="card">
+      <div class="badge" data-i18n="badge">Subject: Indigenous Peoples / Aborigines</div>
+      <h1 data-i18n="title">Shuang Ye Museum of Formosan Aborigines</h1>
+      <p data-i18n="intro">
+        This attraction is featured as one of the stops in our group tours.
+      </p>
 
+      <div class="info-grid">
+        <div class="info-item">
+          <strong data-i18n="label-duration">Duration</strong>
+          <span data-i18n="duration">1–2 hours</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-price">Ticket Price</strong>
+          <span data-i18n="price">NT$150 / person</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-group">Group Size</strong>
+          <span data-i18n="group">Min 6 / Max 20 persons</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-meal">Meals</strong>
+          <span data-i18n="meal">Meal is not included in this tour.</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-wc">Restrooms (WC)</strong>
+          <span data-i18n="wc">Accessible toilets are available in this building.</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-date">Departure Date</strong>
+          <span data-i18n="date">Custom-made itinerary (Available since July 1, 2023)</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="label-refund">Refund Policy</strong>
+          <span data-i18n="refund">Refunds are handled in accordance with local tourism laws.</span>
+        </div>
+      </div>
+    </article>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/abori/Glassbeard_202306.jpg" alt="Snow" style="width:100%">琉璃珠 Glass Beard 
-  </div>
-  <div class="column">
-    <img src="/img/abori/Glassbeards_20230614.jpg" alt="Forest" style="width:100%">琉璃珠 Glass Beards
-  </div>
-</div>
+    <!-- Original Photo Slots -->
+    <section class="card">
+      <h2 data-i18n="gallery-heading">Photos</h2>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img
+            src="YOUR_ORIGINAL_IMAGE_URL_1"
+            alt="Shuang Ye Museum of Formosan Aborigines (Snow)"
+          />
+          <div class="photo-caption" data-i18n="photo1-cap">
+            Shuang Ye Museum of Formosan Aborigines
+          </div>
+        </div>
 
+        <div class="photo-card">
+          <img
+            src="YOUR_ORIGINAL_IMAGE_URL_2"
+            alt="Shuang Ye Museum of Formosan Aborigines (Forest)"
+          />
+          <div class="photo-caption" data-i18n="photo2-cap">
+            Shuang Ye Museum of Formosan Aborigines
+          </div>
+        </div>
 
-</H3>
-</script>
+        <div class="photo-card">
+          <img
+            src="YOUR_ORIGINAL_IMAGE_URL_3"
+            alt="Traditional Glass Beads (Snow)"
+          />
+          <div class="photo-caption" data-i18n="photo3-cap">
+            Glass Beads
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img
+            src="YOUR_ORIGINAL_IMAGE_URL_4"
+            alt="Traditional Glass Beads (Forest)"
+          />
+          <div class="photo-caption" data-i18n="photo4-cap">
+            Glass Beads
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">© 2027 Time for Taiwan — Bilingual Edition</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        brand: "TIME FOR TAIWAN",
+        badge: "Subject: Indigenous Peoples / Aborigines",
+        title: "Shuang Ye Museum of Formosan Aborigines",
+        intro: "This attraction is featured as one of the stops in our group tours.",
+        "label-duration": "Duration",
+        duration: "1–2 hours",
+        "label-price": "Ticket Price",
+        price: "NT$150 / person",
+        "label-group": "Group Size",
+        group: "Min 6 / Max 20 persons",
+        "label-meal": "Meals",
+        meal: "Meal is not included in this tour.",
+        "label-wc": "Restrooms (WC)",
+        wc: "Accessible toilets are available in this building.",
+        "label-date": "Departure Date",
+        date: "Custom-made itinerary (Available since July 1, 2023)",
+        "label-refund": "Refund Policy",
+        refund: "Refunds are handled in accordance with local tourism laws.",
+        "gallery-heading": "Photos",
+        "photo1-cap": "Shuang Ye Museum of Formosan Aborigines",
+        "photo2-cap": "Shuang Ye Museum of Formosan Aborigines",
+        "photo3-cap": "Glass Beads",
+        "photo4-cap": "Glass Beads",
+        footer: "© 2027 Time for Taiwan — Bilingual Edition"
+      },
+      "zh-Hant": {
+        brand: "TIME FOR TAIWAN 台灣觀光",
+        badge: "主題：原住民",
+        title: "順益台灣原住民博物館",
+        intro: "這個景點是團體旅遊中的一個景點。",
+        "label-duration": "遊程時間",
+        duration: "1～2 小時",
+        "label-price": "門票",
+        price: "每人新台幣 $150 元",
+        "label-group": "出團人數",
+        group: "最低 6 人 / 最多 20 人",
+        "label-meal": "餐食",
+        meal: "無餐（本行程不含餐食）",
+        "label-wc": "廁所使用",
+        wc: "本棟有無障礙廁所。",
+        "label-date": "預計出團日",
+        date: "客製化行程（2023 年 7 月 1 日開始販售）",
+        "label-refund": "退費規定",
+        refund: "退費規定依旅行業相關規定辦理。",
+        "gallery-heading": "景點照片",
+        "photo1-cap": "順益台灣原住民博物館",
+        "photo2-cap": "順益台灣原住民博物館",
+        "photo3-cap": "琉璃珠",
+        "photo4-cap": "琉璃珠",
+        footer: "© 2027 Time for Taiwan — 雙語版頁面"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh-Hant");
+      localStorage.setItem("preferredLang", lang);
+    }
+
+    const savedLang = localStorage.getItem("preferredLang");
+    if (savedLang && translations[savedLang]) {
+      setLanguage(savedLang);
+    }
+  </script>
 </body>
 </html>
