@@ -1,113 +1,388 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="dongsifarm.html" content="東勢林場遊 Dongshih Forest"/>
-	<meta http-equiv="keyword" content="東勢林場遊 Dongshih Forest ESG 2 Towers a Day"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="東勢林場遊 Dongshih Forest"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="東勢林場遊 Dongshih Forest"/>
-    <meta property="og:description" content="東勢林場遊 Dongshih Forest"/>
-    <meta property="og:title" content="東勢林場遊 Dongshih Forest" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw" />
-	<meta property="og:site_name" content="東勢林場遊 Dongshih Forest"/>
-	<meta name="application-name" content="東勢林場遊 Dongshih Forest"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>東勢林場遊｜Dongshih Forest Hakka Tour - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>東勢林場遊 Dongshih Forest</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.notice {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+border-radius: 6px;
+margin-top: 12px;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-東勢林場遊 Dongshih Forest
-<br><br>
-主題:客家旅遊 Subject: Hakka Tour
-<br><br>
-東勢林場位於客家聚落附近，附近也有客家文化園區。對於企業包團，行程可能結合附近地方共2個景點：東勢林業文化園區 & 東勢客家文化園區。
-<br>
-Hakka Tour: Dongshih Forest is near one of the Hakka areas. If you are a company tour, we can add the forest area and Hakka Culture Area. We need to add extra fee.
-<br><br>
-早上我們在台中集合，就搭乘巴士到東勢林場。建議選擇天氣晴朗的好天氣，可以享受森林中的芬多精。 
-<br>
-We get together in the morning in Taichung. Then we take a bus to the forest. It is recommend to travel in a sunny day to enjoy phytoncine.
-<br><br>
-行程結束後，我們在林場享用簡單午餐。餐後就到台中原來出發地解散。
-<br>
-After walking in the forest, we have a lunch in the forest restaurant. Then we take a bus back to Taichung.
-<br>
-企業包團可以結合附近的東豐自行車行程。
-<br>
-A company tour can include the Dongfong Bike ride. Fee is extra. (Bike Rental + etra hour) 
+<body class="mode-both">
 
-<br><br>
-廁所使用：林場建築物中有無障礙廁所。 WC: accessible toilets are available only in the forest building.
-<br><br><br>
-集合地: 台中市或包團約定適合地點 Place to meet: appointed by tourists in Taichung.
-<br><br>
-遊程天數:半日或一日 
-<br>Duration: half day or 1 Day
-<br><br>
-2023年7月1日開始販售
-<br><br>
-午餐:1東勢林場餐廳 Lunch: farm restaurant (固定餐點;meal is fixed)
-<br>午餐:2東勢牛稼莊 Lunch: Niou Jia Juang (固定餐點;meal is fixed)
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價:$1,700/人 Pirce: $1,700 NTD/person (台中出發;depart from Taichung)
-<br><br>
-預計可出團日:周五及周六 Sunday and Saturday
-<br><br>
-退費規定依旅行業規定 
-<br>Refund is by the local tourism law.
-<br><br>
+<header>
+<h1>
+<span class="zh">東勢林場遊</span>
+<span class="en">Dongshih Forest</span>
+</h1>
+<p>
+<span class="zh">主題：客家旅遊</span>
+<span class="en">Subject: Hakka Tour</span>
+</p>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/hakka/DongsiForest_20230106-1.jpg" alt="Snow" style="width:100%">東勢林場 Dongshi Forest
-  </div>
-  <div class="column">
-    <img src="/img/hakka/DongsiForest_20230106-2.jpg" alt="Forest" style="width:100%">東勢林場 Dongshi Forest
-  </div>
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
+
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
+
+<div class="bilingual-row">
+<span class="zh">
+東勢林場位於客家聚落附近，周邊也有客家文化園區。對於企業包團，行程可結合附近共 2 個景點：東勢林業文化園區及東勢客家文化園區（費用另計）。
+</span>
+<span class="en">
+Dongshih Forest is located near a traditional Hakka community. For corporate group tours, the itinerary can be extended to include two nearby attractions: Dongshih Forestry Culture Park and Dongshih Hakka Culture Park (additional fee applies).
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/hakka/DongsiForest_20230106-3.jpg" alt="Snow" style="width:100%">東勢林場泡腳池 Dongshi Forest Foot Bath
-  </div>
-  <div class="column">
-    <img src="/img/hakka/DongfongBike_20230106-1.jpg" alt="Forest" style="width:100%">東豐綠廊 Dongfong Bike
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+早上我們在台中集合後，搭乘巴士前往東勢林場。建議選擇天氣晴朗的日子前來，享受森林中的芬多精。
+</span>
+<span class="en">
+We get together in Taichung in the morning and take a bus to Dongshih Forest. We recommend visiting on a sunny day to fully enjoy the forest phytoncides.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+行程結束後，我們在林場享用簡單午餐，餐後返回台中原出發地點解散。
+</span>
+<span class="en">
+After walking through the forest, we have lunch at the forest restaurant and then take the bus back to the original meeting point in Taichung.
+</span>
+</div>
 
+<div class="notice">
+<span class="zh"><strong>企業包團加值選項：</strong>可結合附近的東豐自行車綠廊行程（費用另計：自行車租借＋額外時數）。</span>
+<span class="en"><strong>Corporate Group Add-On:</strong> The tour can include a ride along the nearby Dongfeng Bicycle Green Way (extra fee applies for bike rental and additional hours).</span>
+</div>
 
+<div class="bilingual-row" style="margin-top: 14px;">
+<span class="zh"><strong>廁所使用：</strong>林場建築物中設有無障礙廁所。</span>
+<span class="en"><strong>Restrooms:</strong> Accessible toilets are available inside the forest main building.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台中市或包團約定適合地點</span>
+<span class="en">Taichung City, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">半日或一日</span>
+<span class="en">Half Day or 1 Day</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2023年7月1日開始販售</span>
+<span class="en">July 1, 2023</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐選項</span>
+<span class="en">Lunch Options</span>
+</th>
+<td>
+<span class="zh">1. 東勢林場餐廳（固定餐點）<br />2. 東勢牛稼莊（固定餐點）</span>
+<span class="en">1. Dongshih Forest Restaurant (fixed set meal)<br />2. Dongshih Niu Jia Zhuang Restaurant (fixed set meal)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$1,700 / 人（台中出發）</span>
+<span class="en">NT$1,700 per person (departing from Taichung)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
-</H3>
+<section class="card">
+<h2>
+<span class="zh">沿途景點</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/hakka/DongsiForest_20230106-1.jpg" alt="東勢林場 Dongshih Forest 1" />
+<figcaption>
+<span class="zh">東勢林場</span>
+<span class="en">Dongshih Forest</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/hakka/DongsiForest_20230106-2.jpg" alt="東勢林場 Dongshih Forest 2" />
+<figcaption>
+<span class="zh">東勢林場</span>
+<span class="en">Dongshih Forest</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/hakka/DongsiForest_20230106-3.jpg" alt="東勢林場泡腳池 Dongshih Forest Foot Bath" />
+<figcaption>
+<span class="zh">東勢林場泡腳池</span>
+<span class="en">Dongshih Forest Foot Bath</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/hakka/DongfongBike_20230106-1.jpg" alt="東豐綠廊 Dongfeng Bicycle Green Way" />
+<figcaption>
+<span class="zh">東豐綠廊</span>
+<span class="en">Dongfeng Bicycle Green Way</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
 
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
