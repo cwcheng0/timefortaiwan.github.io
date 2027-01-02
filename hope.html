@@ -1,120 +1,388 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="north1.html" content="和平島生態遊 Hope Island Eco Tour"/>
-	<meta http-equiv="keyword" content="和平島生態遊 Hope Island Eco Tour"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="和平島生態遊 Hope Island Eco Tour"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="和平島生態遊 Hope Island Eco Tour"/>
-    <meta property="og:description" content="和平島生態遊 Hope Island Eco Tour"/>
-    <meta property="og:title" content="和平島生態遊 Hope Island Eco Tour" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw/hope" />
-	<meta property="og:site_name" content="和平島生態遊 Hope Island Eco Tour"/>
-	<meta name="application-name" content="和平島生態遊 Hope Island Eco Tour"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>和平島生態遊｜Heping Island Eco Tour (Half Day) - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>和平島生態遊 Hope Island Eco Tour 半日遊 Half Day</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+.notice {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+border-radius: 6px;
+margin-top: 12px;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-和平島生態遊 Hope Island Eco Tour 半日遊 Dalf Day
-<br><br>
-主題:生態旅遊 Subject: Eco Tour
-<br><br>
-生態旅遊是和平島的旅遊特色，我們規劃了島上的生態旅遊，有專業的在地導覽員說明導覽。也有生態飲食。 
+<body class="mode-both">
 
-We have a local eco tour guide in this trip as well as eco meals.
-<br><br>
-早上我們在台北集合，搭乘巴士到基隆和平島。在車上由合格的領團人員解說搭車安全規則後，開始介紹基隆的特色跟和平島概況。 
+<header>
+<h1>
+<span class="zh">和平島生態遊（半日遊）</span>
+<span class="en">Heping Island Eco Tour (Half Day)</span>
+</h1>
+<p>
+<span class="zh">主題：生態旅遊</span>
+<span class="en">Subject: Eco Tour</span>
+</p>
 
-We get together in the morning in Taipei and then take a bus to the Hope Island.
-<br><br>
-和平島導覽結束後，我們到遊客中心的餐廳用餐。餐後到就地解散/紅樹林捷運站/台北/原地點解散。 
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-After the tour in the Hope Island, we have a eco meal in the 2F restaurant. We dismiss after the meal in the MRT Hongshulin Station/Taipei Station/same location.
-<br><br>
-廁所使用：和平島有無障礙廁所。 
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
 
-WC: accessible toilets are available.
-<br><br><br>
-集合地: 台北市或包團約定適合地點 
-
-Place to meet: appointed by tourists.
-<br><br>
-遊程天數:半日
-
-Duration: half day
-<br><br>
-2022年12月1日開始販售
-<br><br>
-午餐:藍食謐境(自費)
-<br><br>
-出團人數/最低人數:6人/最多人數:20人
-
-min 6 persons / max 20 person
-<br><br>
-售價:$700 
-
-Pirce: $700 NTD/person
-<br><br>
-預計可出團日:周五及周六
-<br><br>
-退費規定依旅行業規定
-Refund is by the local tourism law.
-<br><br>
-另有整日遊程;建議下午前往中角灣玩水(夏天;整日遊費用:$1,000;中角灣自費);或箴品茶研飲茶(整日遊費用:$1,300) 
-
-We also haev a whole day tour, including Zhongjiaowan or tea drinking. Tourists need to pay extra money.
-<br><br>
-
-<div class="row">
-  <div class="column">
-    <img src="/img/north/HopinPark.jpg" alt="Snow" style="width:100%">和平島 Hope Island
-  </div>
-  <div class="column">
-    <img src="/img/north/藍食謐境.jpg" alt="Forest" style="width:100%">藍食謐境 Land Scape
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+生態旅遊是和平島的旅遊特色，我們規劃了島上的生態旅遊，有專業的在地導覽員說明導覽，也有生態飲食體驗。
+</span>
+<span class="en">
+Ecological tourism is the highlight of Heping Island. Our tour includes a professional local eco guide as well as eco-friendly dining options.
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/north/ChungChiao.jpg" alt="Snow" style="width:100%">中角灣 Zhongjiaowan
-  </div>
-  <div class="column">
-    <img src="/img/north/blacktea.jpg" alt="Forest" style="width:100%">箴品茶研 Tea Drinking
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+早上我們在台北集合，搭乘巴士到基隆和平島。在車上由合格的領團人員解說搭車安全規則後，開始介紹基隆的特色跟和平島概況。
+</span>
+<span class="en">
+We get together in Taipei in the morning and take a bus to Heping Island in Keelung. On the bus, our certified tour leader explains safety rules and introduces the highlights of Keelung and Heping Island.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+和平島導覽結束後，我們到遊客中心的餐廳用餐。餐後於就地解散、紅樹林捷運站、台北車站或原集合地點解散。
+</span>
+<span class="en">
+After the Heping Island tour, we enjoy an eco-friendly meal at the 2F restaurant in the Visitor Center. After lunch, guests may be dismissed on-site or dropped off at MRT Hongshulin Station, Taipei Main Station, or the original meeting location.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>和平島有無障礙廁所。</span>
+<span class="en"><strong>Restrooms:</strong> Accessible toilets are available at Heping Island Geopark.</span>
+</div>
 
+<div class="notice">
+<span class="zh"><strong>整日遊延伸建議：</strong>另有整日遊程，建議下午前往中角灣玩水（夏季；整日遊費用 NT$1,000，中角灣費用自理）或前往箴品茶研飲茶（整日遊費用 NT$1,300）。</span>
+<span class="en"><strong>Full-Day Extension Options:</strong> We also offer a full-day tour option including Zhongjiaowan Beach in the summer (NT$1,000; beach activities at own expense) or tea tasting at Zhenpin Tea Lab (NT$1,300).</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市或包團約定適合地點</span>
+<span class="en">Taipei City, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">半日（可升級整日遊）</span>
+<span class="en">Half Day (Full-Day option available)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2022年12月1日開始販售</span>
+<span class="en">December 1, 2022</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">藍食謐境（自費）</span>
+<span class="en">Landscape Restaurant / Blue Food (at own expense)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$700 / 人（整日遊：NT$1,000 或 NT$1,300）</span>
+<span class="en">NT$700 per person (Full-Day: NT$1,000 or NT$1,300)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
-</H3>
+<section class="card">
+<h2>
+<span class="zh">沿途景點</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/north/HopinPark.jpg" alt="和平島 Heping Island" />
+<figcaption>
+<span class="zh">和平島</span>
+<span class="en">Heping Island</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/north/藍食謐境.jpg" alt="藍食謐境 Landscape Restaurant" />
+<figcaption>
+<span class="zh">藍食謐境</span>
+<span class="en">Landscape Restaurant</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/north/ChungChiao.jpg" alt="中角灣 Zhongjiaowan" />
+<figcaption>
+<span class="zh">中角灣</span>
+<span class="en">Zhongjiaowan</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/north/blacktea.jpg" alt="箴品茶研 Tea Drinking" />
+<figcaption>
+<span class="zh">箴品茶研</span>
+<span class="en">Zhenpin Tea Lab</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
 
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
