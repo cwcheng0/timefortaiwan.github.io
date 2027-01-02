@@ -1,107 +1,375 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="lungshantemple.html" content="龍山寺 Lung Shan Temple"/>
-	<meta http-equiv="keyword" content="龍山寺 Lung Shan Temple ESG 2 Towers a Day"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="龍山寺 Lung Shan Temple"/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="龍山寺 Lung Shan Temple"/>
-    <meta property="og:description" content="龍山寺 Lung Shan Temple"/>
-    <meta property="og:title" content="龍山寺 Lung Shan Temple" />
-	<meta property="og:url" content="https://timefortaiwan.com.tw" />
-	<meta property="og:site_name" content="龍山寺 Lung Shan Temple"/>
-	<meta name="application-name" content="龍山寺 Lung Shan Temple"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>龍山寺｜Lungshan Temple Culture Tour - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>龍山寺 Lung Shan Temple</title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-龍山寺 Lung Shan Temple
-<br><br>
-主題:文化旅遊 Subject: Culture Tours
-<br><br>
-龍山寺的導覽，從1小時到2小時都有。我們建議參觀龍山寺需有導遊。
- 
-Culture Tours: This trip ranges from 1 hour to 2 hours; we suggest tourist hire a tour guide.
-<br><br>
-早上我們在台北集合，就搭乘巴士到龍山寺。如果旅客要體驗台北捷運，。我們也可以安排
+<body class="mode-both">
 
-We get tother in the morning. Then we take a bus to Lung Shan Temple; if you want to experience Taipei MRT, we also can arrange this.
-<br><br>
-結束後，就地解散或開始另一個小吃之旅。(另外付費) 
+<header>
+<h1>
+<span class="zh">龍山寺</span>
+<span class="en">Lungshan Temple</span>
+</h1>
+<p>
+<span class="zh">主題：文化旅遊</span>
+<span class="en">Subject: Culture Tour</span>
+</p>
 
-After this guide, we dismiss at this place. Or tourists pay to have a snack trip.
-<br><br>
-廁所使用：有無障礙廁所。 WC: accessible toilets are available.
-<br><br><br>
-集合地: 台北市或包團約定適合地點 Place to meet: appointed by tourists in Taipei.
-<br><br>
-遊程天數:半日或一日 
-Duration: half day or 1 Day
-<br><br>
-2023年7月1日開始販售
-<br><br>
-午餐:不含 Lunch:NA
-<br><br>
-出團人數/最低人數:6人/最多人數:20人 min 6 persons / max 20 persons
-<br><br>
-售價:$1,000/人 Pirce: $1,000 NTD/person
-<br><br>
-預計可出團日:周五及周六 Sunday and Saturday
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/lungshantemple_2011-1.jpg" alt="Snow" style="width:100%">廟會活動 A Culture Event
-  </div>
-  <div class="column">
-    <img src="/img/culture/lungshantemple_2011-2.jpg" alt="Forest" style="width:100%">廟會活動-演唱會 Concert in A Culture Event
-  </div>
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
+
+<div class="bilingual-row">
+<span class="zh">
+龍山寺的導覽時間約為 1 至 2 小時，我們建議參觀龍山寺時搭配專業導遊解說。
+</span>
+<span class="en">
+This guided tour of Lungshan Temple ranges from 1 to 2 hours. We recommend visiting with a professional tour guide.
+</span>
 </div>
 
-
-<div class="row">
-  <div class="column">
-    <img src="/img/culture/lungshantemple_2011-3.jpg" alt="Snow" style="width:100%">梁啟超題字 Calligraphy by a recent famous Chinese
-  </div>
-  <div class="column">
-    <img src="/img/culture/lungshantemple_2014-1.jpg" alt="Forest" style="width:100%">百人誦經 Chanting
-  </div>
+<div class="bilingual-row">
+<span class="zh">
+早上我們在台北集合後，搭乘巴士前往龍山寺。如果旅客想體驗台北捷運，我們也可以協助安排。
+</span>
+<span class="en">
+We get together in Taipei in the morning and take a bus to Lungshan Temple. If you would like to experience the Taipei MRT, we can arrange that as well.
+</span>
 </div>
 
+<div class="bilingual-row">
+<span class="zh">
+導覽結束後，可於現場解散，或繼續參加周邊小吃之旅（費用另計）。
+</span>
+<span class="en">
+After the guided tour, guests may either dismiss on-site or join an optional local street food tour (additional fee applies).
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>有無障礙廁所。</span>
+<span class="en"><strong>Restrooms:</strong> Accessible toilets are available.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市或包團約定適合地點</span>
+<span class="en">Taipei City, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">半日或一日</span>
+<span class="en">Half Day or 1 Day</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2023年7月1日開始販售</span>
+<span class="en">July 1, 2023</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">不含（可加購小吃之旅）</span>
+<span class="en">Not included (optional street food tour available at extra cost)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 6 人／最多 20 人</span>
+<span class="en">Min 6 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">NT$1,000 / 人</span>
+<span class="en">NT$1,000 per person</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">週五及週六</span>
+<span class="en">Friday &amp; Saturday</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">景點照片</span>
+<span class="en">Highlights &amp; Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="/img/culture/lungshantemple_2011-1.jpg" alt="廟會活動 A Culture Event" />
+<figcaption>
+<span class="zh">廟會活動</span>
+<span class="en">Temple Festival Event</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/lungshantemple_2011-2.jpg" alt="廟會活動-演唱會 Concert in A Culture Event" />
+<figcaption>
+<span class="zh">廟會活動－演唱會</span>
+<span class="en">Concert at Temple Festival</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/lungshantemple_2011-3.jpg" alt="梁啟超題字 Calligraphy by Liang Qichao" />
+<figcaption>
+<span class="zh">梁啟超題字</span>
+<span class="en">Calligraphy by Liang Qichao</span>
+</figcaption>
+</figure>
+<figure>
+<img src="/img/culture/lungshantemple_2014-1.jpg" alt="百人誦經 Chanting" />
+<figcaption>
+<span class="zh">百人誦經</span>
+<span class="en">Group Chanting</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
-</H3>
+<footer>
+&copy; Time for Taiwan
+</footer>
 
-
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
