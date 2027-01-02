@@ -1,90 +1,375 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    
- 	<meta name="north1.html" content="生態騎行台東 Bike Taitung "/>
-	<meta http-equiv="keyword" content="生態騎行台東 Bike Taitung  ESG 2 Towers a Day"/>
-    <meta name="author" content="Time for Taiwan"/>
-    <meta name="title" content="生態騎行台東 Bike Taitung "/>
-	<meta name="robots" content="index, follow" />
-	<meta name="googlebot" content="index, follow" />
-	<meta http-equiv="expires" content="0" />
-    <meta name="description" content="生態騎行台東 Bike Taitung "/>
-    <meta property="og:description" content="生態騎行台東 Bike Taitung "/>
-    <meta property="og:title" content="生態騎行台東 Bike Taitung " />
-	<meta property="og:url" content="https://timefortaiwan.coom.tw" />
-	<meta property="og:site_name" content="生態騎行台東 Bike Taitung "/>
-	<meta name="application-name" content="生態騎行台東 Bike Taitung "/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>生態騎行台東｜Bike Taitung - Time for Taiwan</title>
+<style>
+:root {
+--primary: #1b6b53;
+--primary-light: #e8f3ef;
+--text: #222222;
+--muted: #555555;
+--border: #dce4e0;
+--bg: #f7faf8;
+}
 
-    <title>生態騎行台東 Bike Taitung </title>
-    
-    <!-- Bootstrap Core CSS -->
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link href="css/2.css" rel="stylesheet">
+* {
+box-sizing: border-box;
+}
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" type="text/css">
-    <link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">   
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    </script>
-    
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.7;
+}
+
+header {
+background: var(--primary);
+color: #ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0 0 6px;
+font-size: 1.8rem;
+}
+
+header p {
+margin: 0;
+font-size: 1rem;
+opacity: 0.92;
+}
+
+.lang-switcher {
+margin-top: 14px;
+display: inline-flex;
+gap: 8px;
+background: rgba(255, 255, 255, 0.16);
+padding: 4px;
+border-radius: 999px;
+}
+
+.lang-switcher button {
+border: none;
+background: transparent;
+color: #ffffff;
+padding: 6px 14px;
+border-radius: 999px;
+cursor: pointer;
+font-size: 0.9rem;
+font-weight: 600;
+transition: background 0.2s, color 0.2s;
+}
+
+.lang-switcher button.active {
+background: #ffffff;
+color: var(--primary);
+}
+
+main {
+max-width: 980px;
+margin: 24px auto;
+padding: 0 16px 40px;
+}
+
+.card {
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 24px;
+margin-bottom: 24px;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-top: 0;
+border-bottom: 2px solid var(--primary-light);
+padding-bottom: 8px;
+}
+
+.bilingual-row {
+margin-bottom: 14px;
+}
+
+.zh, .en {
+display: block;
+margin: 2px 0;
+}
+
+.en {
+color: var(--muted);
+}
+
+/* Language display modes */
+body.mode-zh .en { display: none; }
+body.mode-en .zh { display: none; }
+body.mode-en .en { color: var(--text); }
+
+table.info-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 8px;
+}
+
+table.info-table th,
+table.info-table td {
+border-bottom: 1px solid var(--border);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+}
+
+table.info-table th {
+width: 30%;
+background: var(--primary-light);
+color: var(--primary);
+font-weight: 700;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.gallery figure {
+margin: 0;
+background: #ffffff;
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.gallery img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+display: block;
+background: #e9eeec;
+}
+
+.gallery figcaption {
+padding: 10px 12px;
+font-size: 0.95rem;
+font-weight: 600;
+text-align: center;
+}
+
+footer {
+text-align: center;
+padding: 20px;
+font-size: 0.9rem;
+color: var(--muted);
+}
+</style>
 </head>
-<body>
-<H3>
-生態騎行台東 Bike Taitung 
-<br><br>
-主題:ESG節碳旅遊 Subject: ESG Tours
-<br><br>
-ESG節碳旅遊是近年興起的旅遊方式，我們規劃了台東一日雙燈塔旅遊，在起點租借電動腳踏車。對於企業包團，我們提供合約的人力腳踏車。
- 
-ESG Tours: Our tour is from Keelung Lighthouse to Cape Fugui Lighthouse using a bike. If you are a group tour, we rent bikes.
-<br><br>
-早上我們在台北或台東集合，就搭乘火車/巴士到台東。經由合格的騎行領團人員們解說自行車操作方式跟安全規則後，開始騎行10公里，加上沿途拍照預計總時間約1小時。 
+<body class="mode-both">
 
-We get tother in the morning in Taipei or Taitung. Then we take a train/bus to the Taitung. We have a bike guide in the front and a the back of our bike tour. The trip is about 1 hour.
-<br><br>
-騎行是行程中的一站; 此台東行程通常是客製化
+<header>
+<h1>
+<span class="zh">生態騎行台東</span>
+<span class="en">Bike Taitung</span>
+</h1>
+<p>
+<span class="zh">主題：ESG 節碳旅遊</span>
+<span class="en">Subject: ESG Low-Carbon Tour</span>
+</p>
 
-Ride is one of our our activities; this tour is usually customer made.
+<div class="lang-switcher" role="group" aria-label="Language switcher">
+<button type="button" class="active" data-mode="both" onclick="setLang('both', this)">雙語 Bilingual</button>
+<button type="button" data-mode="zh" onclick="setLang('zh', this)">中文</button>
+<button type="button" data-mode="en" onclick="setLang('en', this)">English</button>
+</div>
+</header>
 
-<br><br>
-廁所使用：我們會考慮到無障礙廁所。 WC: accessible toilets will be arranged.
-<br><br><br>
-集合地: 台北市或包團約定適合地點 Place to meet: appointed by tourists in Taipei or Taitung.
-<br><br>
-遊程天數:3日或更多天
-Duration: 3 Days or more
-<br><br>
-2022年10月1日開始販售
-<br><br>
-午餐:許多地方 Many Places
-<br><br>
-出團人數/最低人數:2人/最多人數:20人 min 2 persons / max 20 persons
-<br><br>
-售價:客製化行程 Pirce: customer made tour
-<br><br>
-預計可出團日:任何(颱風日不出行); 暑假價錢較高
-Any day is good to departure; we will consider not to departure if there is a typhoon. Tour price is usually higher in summber.
-<br><br>
-退費規定依旅行業規定 
-Refund is by the local tourism law.
-<br><br>
+<main>
+<section class="card">
+<h2>
+<span class="zh">行程簡介</span>
+<span class="en">Tour Overview</span>
+</h2>
 
+<div class="bilingual-row">
+<span class="zh">
+ESG 節碳旅遊是近年興起的旅遊方式，我們規劃了台東生態騎行行程，於起點租借電動腳踏車；對於企業包團，亦可提供合約人力腳踏車。
+</span>
+<span class="en">
+ESG low-carbon travel is an increasingly popular way to explore Taiwan. Our Taitung eco-cycling route offers electric bicycles at the starting point; for corporate group tours, standard bicycles can also be arranged by contract.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh">
+早上我們在台北或台東集合後，搭乘火車或巴士前往台東。經由合格的騎行領團人員解說自行車操作方式與安全規則後，開始騎行約 10 公里，加上沿途拍照預計總時間約 1 小時。
+</span>
+<span class="en">
+We get together in Taipei or Taitung in the morning and take a train or bus to the starting point in Taitung. After our certified cycling leaders explain bike operation and safety rules, we ride about 10 km with photo stops along the way (approx. 1 hour total), with guides leading at the front and sweeping at the back.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh">
+騎行是整趟行程中的其中一站，此台東行程通常為客製化安排。
+</span>
+<span class="en">
+Cycling is one of the featured activities in this itinerary; this Taitung tour is typically customized to group needs.
+</span>
+</div>
 
+<div class="bilingual-row">
+<span class="zh"><strong>廁所使用：</strong>我們會將無障礙廁所納入行程安排考量。</span>
+<span class="en"><strong>Restrooms:</strong> Accessible toilets will be arranged along the route.</span>
+</div>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程資訊</span>
+<span class="en">Tour Information</span>
+</h2>
 
-</H3>
+<table class="info-table">
+<tr>
+<th>
+<span class="zh">集合地</span>
+<span class="en">Meeting Point</span>
+</th>
+<td>
+<span class="zh">台北市、台東市或包團約定適合地點</span>
+<span class="en">Taipei City, Taitung City, or a designated location for private group tours</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">遊程天數</span>
+<span class="en">Duration</span>
+</th>
+<td>
+<span class="zh">3 日或以上</span>
+<span class="en">3 Days or more</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">開賣日期</span>
+<span class="en">Available Since</span>
+</th>
+<td>
+<span class="zh">2022年10月1日開始販售</span>
+<span class="en">October 1, 2022</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">午餐</span>
+<span class="en">Lunch</span>
+</th>
+<td>
+<span class="zh">許多地方可安排</span>
+<span class="en">Multiple dining options available</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">出團人數</span>
+<span class="en">Group Size</span>
+</th>
+<td>
+<span class="zh">最低 2 人／最多 20 人</span>
+<span class="en">Min 2 persons / Max 20 persons</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">售價</span>
+<span class="en">Price</span>
+</th>
+<td>
+<span class="zh">客製化行程（依需求報價）</span>
+<span class="en">Customized Tour (quote upon request)</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">預計可出團日</span>
+<span class="en">Departure Days</span>
+</th>
+<td>
+<span class="zh">任何日期皆可出發（颱風日不出行）；暑假價格較高</span>
+<span class="en">Any day is available (cancelled in case of typhoon); summer prices are higher</span>
+</td>
+</tr>
+<tr>
+<th>
+<span class="zh">退費規定</span>
+<span class="en">Refund Policy</span>
+</th>
+<td>
+<span class="zh">依旅行業規定辦理</span>
+<span class="en">In accordance with local tourism regulations</span>
+</td>
+</tr>
+</table>
+</section>
 
+<section class="card">
+<h2>
+<span class="zh">行程照片</span>
+<span class="en">Photos</span>
+</h2>
+<div class="gallery">
+<figure>
+<img src="YOUR_PHOTO_1_URL" alt="生態騎行台東 Bike Taitung 1" />
+<figcaption>
+<span class="zh">生態騎行台東</span>
+<span class="en">Bike Taitung</span>
+</figcaption>
+</figure>
+<figure>
+<img src="YOUR_PHOTO_2_URL" alt="生態騎行台東 Bike Taitung 2" />
+<figcaption>
+<span class="zh">生態騎行台東</span>
+<span class="en">Bike Taitung</span>
+</figcaption>
+</figure>
+<figure>
+<img src="YOUR_PHOTO_3_URL" alt="生態騎行台東 Bike Taitung 3" />
+<figcaption>
+<span class="zh">生態騎行台東</span>
+<span class="en">Bike Taitung</span>
+</figcaption>
+</figure>
+<figure>
+<img src="YOUR_PHOTO_4_URL" alt="生態騎行台東 Bike Taitung 4" />
+<figcaption>
+<span class="zh">生態騎行台東</span>
+<span class="en">Bike Taitung</span>
+</figcaption>
+</figure>
+</div>
+</section>
+</main>
 
+<footer>
+&copy; Time for Taiwan
+</footer>
+
+<script>
+function setLang(mode, btn) {
+document.body.className = 'mode-' + mode;
+document.querySelectorAll('.lang-switcher button').forEach(function (b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+}
 </script>
 </body>
 </html>
